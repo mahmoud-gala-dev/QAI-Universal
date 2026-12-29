@@ -1,9 +1,17 @@
 # QAI Universal — Cross-Agent Quality Assurance Intelligence
 
+## Safe use on a project
+The skills are instructions, not a sandbox: your agent keeps whatever permissions you give it.
+- Keep command approval on in the editor; do not use auto-run / skip-permissions modes.
+- Work on a committed branch or a copy, with test data and local or staging URLs only.
+- Never give the agent production credentials. Review project test commands before they run.
+- The installer refuses a `.qa-intelligence/.venv` it did not create on this computer (`--reuse-venv` overrides).
+- Review the installed skills and MCP snippets before enabling them.
+
 **0.5.0 · predictive regression review and bilingual catalogs**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. Read `docs/VALIDATION.md` for what was actually tested and what remains.
 
 ## Install from Git / تثبيت
-Prerequisites: Git, Python 3.10+ (3.11/3.12 recommended), permission to install dependencies and download Chromium. On Linux you may also need browser system libraries (`python -m playwright install-deps chromium` only with approval). No globally installed Node tools are required by the core; existing project Playwright CLI/Test and advanced tools remain available to the agent if installed.
+Prerequisites: Git, Python 3.11+ (3.12 recommended), permission to install dependencies and download Chromium. On Linux you may also need browser system libraries (`python -m playwright install-deps chromium` only with approval). No globally installed Node tools are required by the core; existing project Playwright CLI/Test and advanced tools remain available to the agent if installed.
 
 From a **target project root** (do not clone into an unrelated source tree if you want to keep it clean):
 
@@ -49,7 +57,7 @@ Use the generated instructions in `docs/MCP.md`. The adapter is intentionally li
 
 ## Validation and publication
 
-Run `python -m unittest discover -s tests -v` from source root using an interpreter with Playwright and Pillow; install core requirements and Chromium first. `python tests/accept_external.py` separately attempts real browser-over-HTTP, MCP handshake and Gemini (requires explicit live credentials); the last can incur API charges. See `docs/VALIDATION.md` and `docs/acceptance-matrix.md`. CI is configured for Windows, Linux and macOS, not verified remotely yet.
+Run `python -m unittest discover -s tests -v` from source root using an interpreter with Playwright and Pillow; install core requirements and Chromium first. `python tests/accept_external.py` separately attempts real browser-over-HTTP, MCP handshake and Gemini (requires explicit live credentials); the last can incur API charges. See `docs/VALIDATION.md` and `docs/acceptance-matrix.md`. CI runs the tests and a fresh install on Windows, Linux and macOS.
 
 Unified source is intended for main; use main for new installs after publication. Historical publication scripts target v0.2.0 and are not update commands. Never publish customer reports or credentials. Review source before installation.
 
@@ -57,7 +65,7 @@ Unified source is intended for main; use main for new installs after publication
 This update extends the installed Skills (four new skills, updated orchestration and guards) while retaining the v0.2.0 execution engine. See [workflow contract](kit/references/OPENSPEC-CLOSED-LOOP.md) and [update/run prompts](docs/OPENSPEC-WORKFLOW.md). Run install.py --project . --update from the target project using the new source checkout. Never overwrite locally edited skills; resolve reported conflicts manually. Reload editor. First Audit discovers defects and creates validated OpenSpec changes without application edits. Second Audit requires explicit scoped authority, applies minimal fixes, retests all affected behavior and archives only verified changes. A blocked change remains active. OpenSpec CLI must be available and compatible; install/initialize only with permission. The new workflow is agent-driven, not a fully autonomous service. New live OpenSpec/agent acceptance is not yet verified; earlier core test results refer to v0.2.0.
 
 ## v0.4 unified update
-Use main and `python ../QAI-Universal/install.py --project . --update` for existing installs. No forced replacement of user edits. 37 skills. case_catalog.py imports CSV/TSV/JSON definitions as Not run; source hierarchy and derivation in qa-case-intelligence. Material-inspired offline charts, filters, Arabic navigation/RTL, theme toggle, OpenSpec and resource pages; use report RUN to regenerate prior reports. Control center supports reviewed-consent batch Gemini with configurable cap, cache and provider tokens, not autonomous cloud transmission. Default Deep Audit full project reanalysis and full applicable regression after every repair is an agent-driven requirement, not independent semantic engine. Video off by default. Git exclusions apply to owned QAI paths, not OpenSpec. See docs/V04-VALIDATION.md. Install official OpenSpec only with approval.
+Use main and `python ../QAI-Universal/install.py --project . --update` for existing installs. No forced replacement of user edits. Skill count at that release: 37 (now 46). case_catalog.py imports CSV/TSV/JSON definitions as Not run; source hierarchy and derivation in qa-case-intelligence. Material-inspired offline charts, filters, Arabic navigation/RTL, theme toggle, OpenSpec and resource pages; use report RUN to regenerate prior reports. Control center supports reviewed-consent batch Gemini with configurable cap, cache and provider tokens, not autonomous cloud transmission. Default Deep Audit full project reanalysis and full applicable regression after every repair is an agent-driven requirement, not independent semantic engine. Video off by default. Git exclusions apply to owned QAI paths, not OpenSpec. See docs/V04-VALIDATION.md. Install official OpenSpec only with approval.
 
 ## v0.5 — 46 skills and local regression review
 With the installed Python environment, create a new run, map requirements and import cases using `python .qa-intelligence/scripts/case_catalog.py RUN CASES.tsv`. Use stable IDs for reorder-safe imports. Anonymous cases still use row numbers. Arabic headers include المعرف, العنوان, الخطوات, النتيجة المتوقعة, الدور and المتطلبات. Existing attempts are preserved. Changed definitions with the same ID remain conflicts.

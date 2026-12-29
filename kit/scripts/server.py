@@ -21,17 +21,25 @@ UI='''<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name=
 JS='''const $=x=>document.getElementById(x);let issues=[];const call=async(path,data)=>{let opt=data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-QAI-Token':TOKEN},body:JSON.stringify(data)};let r=await fetch(path,opt),j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j};async function refresh(){let d=await call('/api/state');issues=d.issues;for(let [id,arr] of [['issue',issues],['case',d.cases]]){let e=$(id),old=e.value;e.replaceChildren(...arr.map(x=>{let o=document.createElement('option');o.value=x.id;o.textContent=x.id+' — '+x.title;return o}));if(arr.some(x=>x.id===old))e.value=old}update()}function update(){let a=issues.find(x=>x.id===$('issue').value);$('context').value=a?a.prompt:'';$('consent').checked=false}$('issue').onchange=update;$('context').oninput=()=>$('consent').checked=false;async function busy(id,out,fn){$(id).disabled=true;const set=v=>$(out).tagName==='TEXTAREA'?$(out).value=v:$(out).textContent=v;set('Running…');try{await fn()}catch(e){set(e.message)}finally{$(id).disabled=false}}$('connect').onclick=()=>busy('connect','connection',async()=>{let d=await call('/api/connect',{key:$('key').value,model:$('model').value});$('key').value='';$('connection').textContent=d.result});$('analyze').onclick=()=>busy('analyze','analysis',async()=>{if(!$('consent').checked)throw Error('Explicit consent required');let d=await call('/api/analyze',{id:$('issue').value,text:$('context').value,consent:true});$('analysis').value=d.result});$('copy').onclick=()=>navigator.clipboard.writeText($('analysis').value);$('copyPrompt').onclick=()=>navigator.clipboard.writeText($('context').value);$('retest').onclick=()=>busy('retest','result',async()=>{let d=await call('/api/retest',{id:$('case').value});$('result').textContent=JSON.stringify(d);await refresh()});refresh().catch(e=>$('result').textContent=e.message);let reviewed=null;$('batchPreview').onclick=()=>busy('batchPreview','batchResult',async()=>{reviewed=await call('/api/batch-preview');$('batchData').value=JSON.stringify(reviewed.items,null,2);$('batchConsent').checked=false;$('batchResult').textContent=reviewed.items.length+' findings to review'});$('batchRun').onclick=()=>busy('batchRun','batchResult',async()=>{if(!reviewed||!$('batchConsent').checked)throw Error('Review and consent required');let d=await call('/api/batch-analyze',{reviewSha256:reviewed.reviewSha256,consent:true,maxCalls:Number($('batchCap').value)});$('batchResult').textContent=JSON.stringify(d);$('batchConsent').checked=false;await refresh()});'''
 
 def make_server(root,run,plan):
- render(run); token=secrets.token_urlsafe(32); lock=threading.Lock(); state={'key':'','model':os.environ.get('QAI_GEMINI_MODEL','gemini-2.5-flash'),'calls':0}
+ render(run); token=secrets.token_urlsafe(32); session=secrets.token_urlsafe(32); lock=threading.Lock(); state={'key':'','model':os.environ.get('QAI_GEMINI_MODEL','gemini-2.5-flash'),'calls':0}
  class Handler(BaseHTTPRequestHandler):
   def log_message(self,*a):pass
   def send(self,b,typ='application/json',status=200):
    if not isinstance(b,bytes):b=b.encode()
-   self.send_response(status);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");self.end_headers();self.wfile.write(b)
+   self.send_response(status);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(b)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','same-origin');self.send_header('Cross-Origin-Resource-Policy','same-origin');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");self.end_headers();self.wfile.write(b)
   def j(self,d,status=200):self.send(json.dumps(d,ensure_ascii=False),status=status)
   def validhost(self):return self.headers.get('Host')==f'127.0.0.1:{self.server.server_port}'
+  def same(self,a,b):return secrets.compare_digest(str(a).encode(),b.encode())
+  def signed_in(self):
+   name=f'qai_session_{self.server.server_port}='
+   return any(self.same(c.strip()[len(name):],session) for c in self.headers.get('Cookie','').split(';') if c.strip().startswith(name))
   def do_GET(self):
    if not self.validhost():return self.j({'error':'Invalid host'},403)
-   path=urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
+   url=urllib.parse.urlsplit(self.path);path=urllib.parse.unquote(url.path)
+   # The launch link exchanges its secret for a cookie; every other read needs that cookie.
+   if path=='/' and self.same(urllib.parse.parse_qs(url.query).get('session',[''])[0],session):
+    self.send_response(303);self.send_header('Location','/');self.send_header('Set-Cookie',f'qai_session_{self.server.server_port}={session}; HttpOnly; SameSite=Strict; Path=/');self.send_header('Content-Length','0');self.send_header('Cache-Control','no-store');return self.end_headers()
+   if not self.signed_in():return self.j({'error':'Open the full link printed by QAI in the terminal'},403)
    if path=='/':return self.send(UI,'text/html; charset=utf-8')
    if path=='/control.js':return self.send('const TOKEN='+json.dumps(token)+';'+JS,'text/javascript; charset=utf-8')
    if path=='/api/batch-preview':
@@ -48,7 +56,7 @@ def make_server(root,run,plan):
      typ=mimetypes.guess_type(p.name)[0] or 'application/octet-stream';return self.send(p.read_bytes(),typ)
    self.j({'error':'Not found'},404)
   def do_POST(self):
-   if not self.validhost() or self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}' or self.headers.get('X-QAI-Token')!=token:return self.j({'error':'Forbidden'},403)
+   if not self.validhost() or not self.signed_in() or self.headers.get('Origin')!=f'http://127.0.0.1:{self.server.server_port}' or not self.same(self.headers.get('X-QAI-Token',''),token):return self.j({'error':'Forbidden'},403)
    if not lock.acquire(blocking=False):return self.j({'error':'Another operation is running'},409)
    try:
     size=int(self.headers.get('Content-Length','0'))
@@ -79,7 +87,7 @@ def make_server(root,run,plan):
     return self.j({'error':'Not found'},404)
    except Exception as e:self.j({'error':clean(e)},400)
    finally:lock.release()
- return ThreadingHTTPServer(('127.0.0.1',0),Handler)
+ http=ThreadingHTTPServer(('127.0.0.1',0),Handler);http.launch_url=f'http://127.0.0.1:{http.server_port}/?session={session}';return http
 
 def serve(root,run,plan):
- http=make_server(root,run,plan);url=f'http://127.0.0.1:{http.server_port}/';print(url,flush=True);webbrowser.open(url);http.serve_forever()
+ http=make_server(root,run,plan);url=http.launch_url;print(url,flush=True);webbrowser.open(url);http.serve_forever()

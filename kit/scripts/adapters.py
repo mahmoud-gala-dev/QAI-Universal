@@ -2,6 +2,7 @@
 Never expose these command runners through the dashboard or MCP.
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, uuid, xml.etree.ElementTree as ET
+from xml.parsers import expat
 from pathlib import Path
 import qai
 
@@ -14,12 +15,17 @@ def inside(root,name):
 def tool_status():
  return [{'id':'TOOL-'+n,'name':n,'status':'Available' if all(shutil.which(x) for x in tools) else 'Missing / check project-local executable','commands':{x:bool(shutil.which(x)) for x in tools},'details':'Presence only, not a runtime test or installation guarantee'} for n,tools in TOOLS.items()]
 
+def forbid_dtd(raw):
+ # Check through the XML parser so that UTF-16 and other encodings cannot hide a DTD.
+ def forbidden(*args):raise ValueError('DTD/entity forbidden')
+ parser=expat.ParserCreate();parser.StartDoctypeDeclHandler=forbidden;parser.Parse(raw,True)
+
 def rows(fmt,p):
  if fmt not in FORMATS:raise ValueError('Unsupported import format')
  if p.stat().st_size>20_000_000:raise ValueError('Result file exceeds 20 MB')
  if fmt=='junit':
   raw=p.read_bytes()
-  if re.search(br'<!\s*(?:DOCTYPE|ENTITY)',raw,re.I):raise ValueError('DTD/entity forbidden')
+  forbid_dtd(raw)
   for t in ET.fromstring(raw).iter('testcase'):
    failed=t.find('failure');error=t.find('error');skipped=t.find('skipped');status='Fail' if failed is not None else 'Blocked' if error is not None else 'Not run' if skipped is not None else 'Pass'
    detail=next((x for x in [failed,error,skipped] if x is not None),None)
