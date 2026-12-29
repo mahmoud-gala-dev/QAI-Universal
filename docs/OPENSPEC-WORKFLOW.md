@@ -1,7 +1,7 @@
 # Update and operate QAI v0.3.0
 From a target project, fetch the dedicated branch into a separate checkout:
 ```sh
-git clone --branch qai-v0.3.0 https://github.com/mahmoud-gala-dev/QAI-Universal.git ../QAI-Universal-v030
+git clone --branch main https://github.com/mahmoud-gala-dev/QAI-Universal.git ../QAI-Universal
 python ../QAI-Universal-v030/install.py --project . --update
 ```
 Use py -3 on Windows if python unavailable. If already cloned, fetch and inspect branch; preserve local edits, do not reset. Check installer exit and installed.json; resolve conflicts rather than overwrite user modifications. Reload host. Discover OpenSpec CLI, install compatible official release/initialize only with approval. Check Playwright smoke test. Existing engine unchanged; new acceptance checklist is not yet executed.

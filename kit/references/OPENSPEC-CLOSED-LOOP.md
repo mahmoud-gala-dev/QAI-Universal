@@ -22,3 +22,6 @@ A2 deliberately reproduce one known defect; first audit generates valid native c
 A3 second audit with no explicit authorization refuses code edits/archive.
 A4 authorized minimal correction, original failure passes, all required regression passes, valid native archive and spec consistency, dashboards preserve before/after.
 A5 two linked failures, only one passes: no archive. A6 failed or stale regression: no archive. A7 missing/modified evidence: no archive. A8 architecture/contract drift or unauthorized file change: no archive. A9 missing CLI or failed native validation/archive: remains active or reports archive blocked. A10 multiple independent changes and shared dependencies: final-build recheck, archive only passing IDs. A11 unrelated change and dirty user work remain untouched. A12 handoff from one host to another preserves IDs and authorization boundary. Record actual outcomes; this checklist is not evidence of execution.
+
+## v0.4 stricter repair
+Read qa-case-intelligence and qa-resource-optimizer. Import source cases as Not run. Every correction requires full project reanalysis and full applicable regression on changed build plus final-build review. Preserve first report; show missing coverage. Gemini batch requires reviewed consent/key; not a replacement for tests. QAI local only; never put raw customer evidence into tracked OpenSpec.

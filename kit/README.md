@@ -5,3 +5,6 @@ Use `.qa-intelligence/.venv/bin/python` on Unix or `.qa-intelligence\.venv\Scrip
 
 ## v0.3.0 skills workflow
 Use qa-openspec-audit for FIRST_AUDIT; after explicit separate approval use qa-openspec-remediate for SECOND_AUDIT and qa-openspec-archive. Read references/OPENSPEC-CLOSED-LOOP.md. OpenSpec CLI is optional until this workflow is requested; then discover/install compatible official CLI with authorization and validate. This update adds agent workflows, not an autonomous repair service or new core CLI subcommands.
+
+## v0.4
+Case definitions: `PY .qa-intelligence/scripts/case_catalog.py RUN CASES.tsv` (CSV/TSV/JSON), separate from result imports. Gemini batch: `PY .qa-intelligence/scripts/ai_batch.py RUN` preview; use --consent --review-sha HASH only after reviewing and supplying GEMINI_API_KEY securely, or local control center. Regenerate Material dashboard with report RUN. Default Deep Audit requires full-project reanalysis after every correction. Keep OpenSpec normally tracked; inspect installed.json gitProtection; never force-add reports.

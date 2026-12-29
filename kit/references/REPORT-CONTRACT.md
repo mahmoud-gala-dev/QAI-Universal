@@ -13,3 +13,6 @@ Run `python .qa-intelligence/scripts/qai.py report <run-folder>` to regenerate s
 
 ## Closed-loop optional fields (v0.3.0)
 Record project.phase (FIRST_AUDIT/SECOND_AUDIT), project.firstRun, project.openspecSummary and issue.openspecChangeId, openspecStatus, firstRun, archivePath, archiveCommand, archiveEvidence, architectureGuard in report.json; duplicate essential information in issue.notes so existing report pages show it. These are supplemental fields, not a new automated validator. Use actual run folders and native CLI results. Keep both reports and sanitized evidence. See OPENSPEC-CLOSED-LOOP.md for manifest, archive gate and acceptance checks.
+
+## v0.4 provenance
+Tests may include source, authority, externalId, catalogFingerprint, unmappedRequirementIds. Imported definitions start Not run; use linked executable IDs when necessary. Record full-project reanalysis per correction with build, reviewed modules, commands, evidence and gaps in run logs/issue notes. Skills enforce the additional workflow gate; core structural validation does not independently prove semantic module analysis. AI fields aiStatus, aiFingerprint, aiAnalysis; report.geminiBatch stores requests/inputTokens/outputTokens/usageKnown, not currency costs.
