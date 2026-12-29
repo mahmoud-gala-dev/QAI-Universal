@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "demo": false,
+  "project": {
+    "name": "",
+    "repository": "",
+    "branch": "",
+    "build": "",
+    "environment": "",
+    "description": "",
+    "architecture": "",
+    "stack": [],
+    "scope": "",
+    "mode": "AUDIT_ONLY",
+    "inventoryComplete": false,
+    "limitations": []
+  },
+  "inventory": [],
+  "requirements": [],
+  "tests": [],
+  "issues": [],
+  "evidence": [],
+  "logs": [],
+  "questions": [],
+  "handoff": []
+}

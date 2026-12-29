@@ -1,0 +1,14 @@
+---
+name: qa-orchestrator
+description: "Runs end-to-end software QA audits, installs/checks tooling, coordinates specialists and produces a multi-page evidence dashboard."
+---
+# qa-orchestrator
+
+Read the shared project constitution at `.qa-intelligence/QA-CONSTITUTION.md` before execution. Respect repository instructions and host permissions.
+
+Start from project root. Read .qa-intelligence/QA-CONSTITUTION.md and references/REPORT-CONTRACT.md. Determine requested mode: full-audit (default if requested complete project), developer-pre-qa, feature, regression, bug-verification; default AUDIT_ONLY unless explicit fix authorization. Check installed.json and run the package installer if necessary; continue on blockers. Create a new run with python .qa-intelligence/scripts/qai.py new. Populate report.json progressively; use stable IDs. Execute specialists in logical order, not merely propose them: inventory, requirements, test design, engineering, Playwright, API/database, role/security, exploratory, nonfunctional, defects/retest, coverage, evidence/report. If subagents unavailable, apply each skill yourself. Record scope and explicit exclusions. For full audit enumerate every module and requirement, mark unknown/unexecuted honestly; do not silently switch to smoke. Use source v1.1 for developer-pre-qa. Generate dashboard even if blocked, inspect links/counts, return exact dashboard/index.html path, readiness, counts, blockers. Never overwrite prior runs.
+
+
+Use isolated venv Python for all core commands; read `.qa-intelligence/README.md`. Use qa-tester-simulator, qa-edge-cases, qa-openspec, qa-change-impact, qa-visual-annotation, qa-evidence-verifier and other relevant skills. Advanced tools are optional; do not fabricate their execution. The live local control center handles Gemini and explicit retest, not autonomous repairs.
+
+Use `qai.py tools` to discover tools, `tool-run` for a reviewed local runner config, `data-run` for authorized local API/SQLite, and `validate` before final reporting. Preserve all run records, use `verify-fix` only after reviewed corrections and real retests, and write a `handoff` snapshot when transferring to another agent. Distinguish imported claims from freshly executed results. Never auto-approve installation or project command execution.

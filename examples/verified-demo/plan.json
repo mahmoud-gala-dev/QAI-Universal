@@ -1,0 +1,27 @@
+{
+  "fixtureHtml": "fixture.html",
+  "authorizedTestEnvironment": true,
+  "captureScreenshots": true,
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Save displays expected result",
+      "module": "Demo",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "expected": "Result text is Saved",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "button"
+        },
+        {
+          "action": "text",
+          "selector": "#result",
+          "value": "Saved"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "baseUrl": "http://127.0.0.1:3000/",
+  "authorizedTestEnvironment": false,
+  "allowedOrigins": [],
+  "captureScreenshots": false,
+  "maskSelectors": [],
+  "cases": [
+    {"id":"TC-001","title":"Example only — replace with approved scenario","module":"Example","role":"Test user","risk":"Medium","requirementIds":[],"expected":"Actual approved outcome","steps":[{"action":"visible","selector":"[data-testid='REPLACE_ME']"}]}
+  ]
+}

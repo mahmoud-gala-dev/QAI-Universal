@@ -1,0 +1,9 @@
+---
+name: qa-defect-lifecycle
+description: "Documents defects, root causes, fixes, retest attempts and focused regression."
+---
+# qa-defect-lifecycle
+
+Read the shared project constitution at `.qa-intelligence/QA-CONSTITUTION.md` before execution. Respect repository instructions and host permissions.
+
+Each confirmed defect has unique ID, source case, module, role, severity, priority, steps, expected/actual, evidence, root cause confidence and status. Keep initial failure. In AUDIT_ONLY propose fixes but do not change app. In FIX_AND_VERIFY change smallest authorized code scope, record files and before/after build (use actual commit or diff hash when dirty), rerun failing case, confirm later successful retest and regression with evidence. Do not mark Fixed verified if regression not passed, or retest missing. Use Fix applied / pending retest, Retest failed, Open, Blocked as appropriate. Separate clarification and UX from confirmed defect count.

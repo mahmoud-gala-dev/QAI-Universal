@@ -1,0 +1,9 @@
+{
+  "case": "TC-001",
+  "build": "no-git-862bcd700ab621c2",
+  "status": "Fail",
+  "actual": "Locator expected to have text 'Saved'\nActual value: Wrong \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\"#result\")\n    9 × locator resolved to <p id=\"result\">Wrong</p>\n      - unexpected value \"Wrong\"\n",
+  "console": [],
+  "failedResponses": [],
+  "date": "2026-12-29T13:46:40.228624+00:00"
+}

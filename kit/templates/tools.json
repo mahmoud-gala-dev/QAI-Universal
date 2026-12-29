@@ -1,0 +1,1 @@
+{"authorizedTestEnvironment": false,"acknowledgeProjectCodeExecution": false,"jobs": [{"id":"unit-example","argv":["python","-m","pytest","--junitxml=.qa-intelligence/result-new.xml"],"cwd":".","timeoutSeconds":300,"format":"junit","result":".qa-intelligence/result-new.xml"}]}

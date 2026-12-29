@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "demo": true,
+  "project": {
+    "name": "Synthetic QAI browser fixture",
+    "repository": "tmppvizdv80",
+    "branch": "",
+    "build": "no-git-cf0ddb8c388dbe41",
+    "environment": "Isolated HTML fixture (not live application)",
+    "description": "1 discoverable files; 1 candidates (not a verified module inventory).",
+    "architecture": "Source inventory by path; agent must derive actual architecture.",
+    "stack": [],
+    "scope": "One isolated synthetic browser case; not a live HTTP application or full product",
+    "mode": "AUDIT_ONLY",
+    "inventoryComplete": false,
+    "limitations": [
+      "Actual Chromium browser interaction on isolated HTML; no live HTTP navigation.",
+      "Gemini API and four editor handshakes not tested.",
+      "Only the original isolated case was retested. No product regression claimed."
+    ],
+    "fileTypes": {
+      ".html": 1
+    }
+  },
+  "inventory": [
+    {
+      "id": "INV-089e6d777321",
+      "type": "Screen candidate",
+      "name": "fixture.html",
+      "module": "Root",
+      "source": "fixture.html",
+      "details": "File candidate; behavior not verified",
+      "status": "Discovered"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "module": "Demo",
+      "title": "Clicking Save displays Saved",
+      "source": "Synthetic fixture specification",
+      "authority": "Approved requirement",
+      "required": true
+    }
+  ],
+  "tests": [
+    {
+      "id": "TC-001",
+      "module": "Demo",
+      "title": "Save displays expected result",
+      "role": "test user",
+      "layer": "UI",
+      "risk": "Medium",
+      "required": true,
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "expected": "Result text is Saved",
+      "attempts": [
+        {
+          "date": "2026-12-29T13:46:40.358869+00:00",
+          "build": "no-git-862bcd700ab621c2",
+          "status": "Fail",
+          "actual": "Locator expected to have text 'Saved'\nActual value: Wrong \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\"#result\")\n    9 × locator resolved to <p id=\"result\">Wrong</p>\n      - unexpected value \"Wrong\"\n",
+          "evidenceIds": [
+            "EV-32739655056a",
+            "EV-c07f8da2e2ca",
+            "EV-ff2420bc3aa7"
+          ]
+        },
+        {
+          "date": "2026-12-29T13:46:42.129695+00:00",
+          "build": "no-git-cf0ddb8c388dbe41",
+          "status": "Pass",
+          "actual": "Executed real chromium browser actions and all explicit assertions passed. Isolated fixture only.",
+          "evidenceIds": [
+            "EV-a6275cec4d3c",
+            "EV-15263bf4ad88"
+          ]
+        }
+      ],
+      "planFingerprint": "f889288f0006f8f70fa23d8bb36e5958f9587e6fd5300b946568ce6137b6b0b4",
+      "steps": [
+        "click button",
+        "text #result"
+      ],
+      "status": "Pass",
+      "actual": "Executed real chromium browser actions and all explicit assertions passed. Isolated fixture only.",
+      "evidenceIds": [
+        "EV-a6275cec4d3c",
+        "EV-15263bf4ad88"
+      ],
+      "reason": ""
+    }
+  ],
+  "issues": [
+    {
+      "id": "BUG-f03eb16387",
+      "title": "Save displays expected result",
+      "module": "Demo",
+      "classification": "Defect",
+      "severity": "Medium",
+      "priority": "Medium",
+      "status": "Fixed verified",
+      "testIds": [
+        "TC-001"
+      ],
+      "steps": [
+        "click button",
+        "text #result"
+      ],
+      "expected": "Result text is Saved",
+      "actual": "Locator expected to have text 'Saved'\nActual value: Wrong \nCall log:\n  - Expect \"to_have_text\" with timeout 5000ms\n  - waiting for locator(\"#result\")\n    9 × locator resolved to <p id=\"result\">Wrong</p>\n      - unexpected value \"Wrong\"\n",
+      "rootCause": "Fixture click handler assigned Wrong instead of Saved",
+      "confidence": "Confirmed",
+      "beforeBuild": "no-git-862bcd700ab621c2",
+      "evidenceIds": [
+        "EV-32739655056a",
+        "EV-c07f8da2e2ca",
+        "EV-ff2420bc3aa7",
+        "EV-a6275cec4d3c",
+        "EV-15263bf4ad88"
+      ],
+      "notes": "Passing retest recorded; fix classification requires documented change, prior failure and regression evidence.",
+      "afterBuild": "no-git-cf0ddb8c388dbe41",
+      "retestIds": [
+        "TC-001"
+      ],
+      "appliedFix": "Changed fixture handler text from Wrong to Saved",
+      "changedFiles": [
+        "fixture.html"
+      ],
+      "regressionReason": "Single independent synthetic case; no dependent workflow"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-32739655056a",
+      "path": "evidence/TC-001/e1377d2fc1/original.png",
+      "title": "TC-001 original screenshot",
+      "kind": "Screenshot",
+      "notes": "Sanitized using declared masks; synthetic data required.",
+      "sha256": "98653d621bbdb33f36b71176ae704152f2843c76880fc9fd86fa59d2e622882c"
+    },
+    {
+      "id": "EV-c07f8da2e2ca",
+      "path": "evidence/TC-001/e1377d2fc1/annotated.png",
+      "title": "TC-001 annotated assertion target",
+      "kind": "Annotated screenshot",
+      "notes": "Marks failed assertion target, not necessarily root cause.",
+      "sha256": "870f1b8b5f42018be4ccfadbe64ccb30012bbe4059fa302a08139d8e8fcd96ec"
+    },
+    {
+      "id": "EV-ff2420bc3aa7",
+      "path": "evidence/TC-001/e1377d2fc1/execution.json",
+      "title": "TC-001 runtime log",
+      "kind": "Execution",
+      "notes": "",
+      "sha256": "2517e93cf69ab9ed355ebe92d1a5a125b9e39950c240fc54384612cde657d782"
+    },
+    {
+      "id": "EV-a6275cec4d3c",
+      "path": "evidence/TC-001/cb4095bedd/original.png",
+      "title": "TC-001 original screenshot",
+      "kind": "Screenshot",
+      "notes": "Sanitized using declared masks; synthetic data required.",
+      "sha256": "3f80b6194b534e98be9c29214cc15a575cbf8269e8ce3cbdc766b6ec54a553be"
+    },
+    {
+      "id": "EV-15263bf4ad88",
+      "path": "evidence/TC-001/cb4095bedd/execution.json",
+      "title": "TC-001 runtime log",
+      "kind": "Execution",
+      "notes": "",
+      "sha256": "e9465b11612be62d85df419212e756e953a685e5bf4e74a06c14aebb81d0853d"
+    }
+  ],
+  "logs": [],
+  "questions": [],
+  "handoff": [],
+  "createdAt": "2026-12-29T13:46:32.768670+00:00"
+}

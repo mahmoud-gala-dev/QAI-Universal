@@ -1,0 +1,9 @@
+---
+name: qa-requirements
+description: "Extracts approved requirements, acceptance criteria, business rules, OpenSpec mapping and unresolved decisions."
+---
+# qa-requirements
+
+Read the shared project constitution at `.qa-intelligence/QA-CONSTITUTION.md` before execution. Respect repository instructions and host permissions.
+
+Read authoritative PRD/SRS/addenda and existing OpenSpec if present. Build stable local requirement IDs with real source sections; record authority (Approved requirement, Observed implementation only, Needs clarification), module, expected outcome, required flag. Do not make observed code into approved behavior. Resolve only by documented authority; record conflicts as questions. Map every known requirement to cases, include missing docs as gaps. Preserve existing external IDs.

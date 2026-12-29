@@ -1,0 +1,49 @@
+test_external_target_denied (test_core.Tests.test_external_target_denied) ... ok
+test_install_and_report (test_core.Tests.test_install_and_report) ... ok
+test_real_browser_fail_then_pass (test_core.Tests.test_real_browser_fail_then_pass) ... ok
+test_unsafe_evidence_and_claim (test_core.Tests.test_unsafe_evidence_and_claim) ... ok
+test_advanced_install_requires_approval (test_extended.Acceptance.test_advanced_install_requires_approval) ... ok
+test_browser_trace_and_controls (test_extended.Acceptance.test_browser_trace_and_controls) ... ok
+test_dashboard_browser_filter (test_extended.Acceptance.test_dashboard_browser_filter) ... ok
+test_fix_requires_every_linked_test_pass (test_extended.Acceptance.test_fix_requires_every_linked_test_pass) ... ok
+test_handoff_snapshot (test_extended.Acceptance.test_handoff_snapshot) ... ok
+test_trace_requires_synthetic_data (test_extended.Acceptance.test_trace_requires_synthetic_data) ... ok
+test_all_dashboard_links (test_extended.Case.test_all_dashboard_links) ... ok
+test_api_mutation_guard (test_extended.Case.test_api_mutation_guard) ... ok
+test_api_real_loopback (test_extended.Case.test_api_real_loopback) ... ok
+test_api_target_guard (test_extended.Case.test_api_target_guard) ... ok
+test_command_actual_execution_import (test_extended.Case.test_command_actual_execution_import) ... ok
+test_command_actual_failure (test_extended.Case.test_command_actual_failure) ... ok
+test_command_needs_approval (test_extended.Case.test_command_needs_approval) ... ok
+test_control_center_http_security_and_mock_ai (test_extended.Case.test_control_center_http_security_and_mock_ai) ... ok
+test_db_readonly_assertions (test_extended.Case.test_db_readonly_assertions) ... ok
+test_gemini_http_mock (test_extended.Case.test_gemini_http_mock) ... ok
+test_gemini_model_validation (test_extended.Case.test_gemini_model_validation) ... ok
+test_import_axe (test_extended.Case.test_import_axe) ... ok
+test_import_empty_does_not_pass (test_extended.Case.test_import_empty_does_not_pass) ... ok
+test_import_json_cases (test_extended.Case.test_import_json_cases) ... ok
+test_import_junit (test_extended.Case.test_import_junit) ... ok
+test_import_k6_thresholds (test_extended.Case.test_import_k6_thresholds) ... ok
+test_import_lighthouse (test_extended.Case.test_import_lighthouse) ... ok
+test_import_outside_root (test_extended.Case.test_import_outside_root) ... ok
+test_import_playwright_flaky (test_extended.Case.test_import_playwright_flaky) ... ok
+test_import_semgrep (test_extended.Case.test_import_semgrep) ... ok
+test_import_stryker (test_extended.Case.test_import_stryker) ... ok
+test_import_wrong_build (test_extended.Case.test_import_wrong_build) ... ok
+test_import_xml_dtd_rejected (test_extended.Case.test_import_xml_dtd_rejected) ... ok
+test_installer_preserves_edits (test_extended.Case.test_installer_preserves_edits) ... ok
+test_mcp_snippets (test_extended.Case.test_mcp_snippets) ... ok
+test_open_question_blocks_gate (test_extended.Case.test_open_question_blocks_gate) ... ok
+test_plan_accepts_checked (test_extended.Case.test_plan_accepts_checked) ... ok
+test_plan_rejects_duplicate (test_extended.Case.test_plan_rejects_duplicate) ... ok
+test_plan_rejects_javascript (test_extended.Case.test_plan_rejects_javascript) ... ok
+test_plan_rejects_secret_env (test_extended.Case.test_plan_rejects_secret_env) ... ok
+test_plan_requires_assertion (test_extended.Case.test_plan_requires_assertion) ... ok
+test_report_escapes_xss (test_extended.Case.test_report_escapes_xss) ... ok
+test_stale_pass_rejected (test_extended.Case.test_stale_pass_rejected) ... ok
+test_tampered_evidence (test_extended.Case.test_tampered_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 21.527s
+
+OK

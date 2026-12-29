@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'"><title>QAI · Test cases</title><link rel="stylesheet" href="../assets/style.css"><nav><h2>QAI Intelligence</h2><a href="../index.html">Overview</a><a class="" href="../pages/project.html">Project information</a><a class="" href="../pages/architecture.html">Architecture / inventory</a><a class="" href="../pages/modules.html">Modules &amp; screens</a><a class="" href="../pages/requirements.html">Requirements</a><a class="" href="../pages/business-rules.html">Business rules</a><a class="" href="../pages/roles.html">Roles &amp; access</a><a class="active" href="../pages/test-cases.html">Test cases</a><a class="" href="../pages/defects.html">All findings</a><a class="" href="../pages/fixed-defects.html">Verified fixes</a><a class="" href="../pages/open-defects.html">Open / pending findings</a><a class="" href="../pages/playwright.html">Playwright</a><a class="" href="../pages/api.html">API</a><a class="" href="../pages/database.html">Database</a><a class="" href="../pages/security.html">Security</a><a class="" href="../pages/performance.html">Performance</a><a class="" href="../pages/integration.html">Integration</a><a class="" href="../pages/regression.html">Regression</a><a class="" href="../pages/coverage.html">Coverage</a><a class="" href="../pages/evidence.html">Evidence gallery</a><a class="" href="../pages/execution-logs.html">Execution logs</a><a class="" href="../pages/change-history.html">Change history</a><a class="" href="../pages/questions.html">Business questions</a><a class="" href="../pages/recommendations.html">QA handoff</a><a class="" href="../pages/release-readiness.html">Readiness</a><a class="" href="../pages/tools.html">Tools manager</a><a class="" href="../pages/agent-handoffs.html">Cross-agent handoffs</a><a class="" href="../pages/accessibility.html">Accessibility</a><a class="" href="../pages/mutation.html">Mutation testing</a><a class="" href="../pages/ai-settings.html">Gemini &amp; retest</a><a class="" href="../pages/ai-analysis.html">AI analysis</a><a class="" href="../pages/prompt-center.html">Prompt center</a></nav><main><header>Synthetic QAI browser fixture / no-git-cf0ddb8c388dbe41</header><h1>Test cases</h1><div class="tools"><input id="search" placeholder="Search all details"><select id="status"><option value="">All statuses</option><option>Pass</option></select></div><details data-record data-status="Pass" id="TC-001"><summary>TC-001 · Save displays expected result · Pass</summary><dl><dt>id</dt><dd>TC-001</dd><dt>module</dt><dd>Demo</dd><dt>title</dt><dd>Save displays expected result</dd><dt>role</dt><dd>test user</dd><dt>layer</dt><dd>UI</dd><dt>risk</dt><dd>Medium</dd><dt>required</dt><dd>True</dd><dt>requirementIds</dt><dd><pre>[
+  &quot;REQ-001&quot;
+]</pre></dd><dt>expected</dt><dd>Result text is Saved</dd><dt>attempts</dt><dd><pre>[
+  {
+    &quot;date&quot;: &quot;2026-12-29T13:46:40.358869+00:00&quot;,
+    &quot;build&quot;: &quot;no-git-862bcd700ab621c2&quot;,
+    &quot;status&quot;: &quot;Fail&quot;,
+    &quot;actual&quot;: &quot;Locator expected to have text &#x27;Saved&#x27;\nActual value: Wrong \nCall log:\n  - Expect \&quot;to_have_text\&quot; with timeout 5000ms\n  - waiting for locator(\&quot;#result\&quot;)\n    9 × locator resolved to &lt;p id=\&quot;result\&quot;&gt;Wrong&lt;/p&gt;\n      - unexpected value \&quot;Wrong\&quot;\n&quot;,
+    &quot;evidenceIds&quot;: [
+      &quot;EV-32739655056a&quot;,
+      &quot;EV-c07f8da2e2ca&quot;,
+      &quot;EV-ff2420bc3aa7&quot;
+    ]
+  },
+  {
+    &quot;date&quot;: &quot;2026-12-29T13:46:42.129695+00:00&quot;,
+    &quot;build&quot;: &quot;no-git-cf0ddb8c388dbe41&quot;,
+    &quot;status&quot;: &quot;Pass&quot;,
+    &quot;actual&quot;: &quot;Executed real chromium browser actions and all explicit assertions passed. Isolated fixture only.&quot;,
+    &quot;evidenceIds&quot;: [
+      &quot;EV-a6275cec4d3c&quot;,
+      &quot;EV-15263bf4ad88&quot;
+    ]
+  }
+]</pre></dd><dt>planFingerprint</dt><dd>f889288f0006f8f70fa23d8bb36e5958f9587e6fd5300b946568ce6137b6b0b4</dd><dt>steps</dt><dd><pre>[
+  &quot;click button&quot;,
+  &quot;text #result&quot;
+]</pre></dd><dt>status</dt><dd>Pass</dd><dt>actual</dt><dd>Executed real chromium browser actions and all explicit assertions passed. Isolated fixture only.</dd><dt>evidenceIds</dt><dd><pre>[
+  &quot;EV-a6275cec4d3c&quot;,
+  &quot;EV-15263bf4ad88&quot;
+]</pre></dd><dt>reason</dt><dd></dd></dl></details><p class="muted">Scope-limited evidence report · 2026-12-29T13:46:32.768670+00:00</p></main><script src="../assets/app.js"></script></html>
