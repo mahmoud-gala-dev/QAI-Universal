@@ -19,6 +19,12 @@ class Redaction(unittest.TestCase):
                  'ghp_'+'FAKE123VALUE'*3,'sk-'+'FAKE123VALUE'*3,'-----BEGIN PRIVATE KEY-----\nFAKE123VALUE\n-----END PRIVATE KEY-----']
         for s in samples:
             with self.subTest(s):self.assertNotIn('FAKE123VALUE',qai.clean(s))
+    def test_values_with_escapes_are_fully_hidden(self):
+        for value in ['pre\\SUFFIX','pre"SUFFIX',"pre'SUFFIX",'pre SUFFIX\\','pre}SUFFIX']:
+            quoted=json.dumps({'password':value})
+            for s in [quoted,json.dumps({'actual':quoted}),'password='+value.replace(' ','')]:
+                with self.subTest(s):self.assertNotIn('SUFFIX',qai.clean(s))
+
     def test_ordinary_text_survives(self):
         for s in ['basic information about the task','inputTokens 42','http://127.0.0.1:3000/a@b','Enter the password field']:
             self.assertEqual(qai.clean(s),s)

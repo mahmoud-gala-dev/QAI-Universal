@@ -12,9 +12,11 @@ SAFE_ID=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$')
 # \\* tolerates the escaped quotes produced when findings are JSON-encoded more than once.
 SECRET=re.compile(r"""(?ix)
  -----BEGIN[A-Z\ ]*PRIVATE\ KEY-----(?:[\s\S]*?-----END[A-Z\ ]*PRIVATE\ KEY-----|[\s\S]*)
- | authorization(?:\\*["'])?\s*[:=]\s*(?:\\*["'])?(?:(?:bearer|basic|token|apikey)\s+)?[^\s,;"'\\]+
- | bearer\s+[^\s,;"'\\]+
- | (?:password|passwd|pwd|secret|api[_\ -]?key|token)(?:\\*["'])?\s*[:=]\s*(?:\\*"[^"\r\n]*?\\*"|\\*'[^'\r\n]*?\\*'|[^\s,;"'\\}\]]+)
+ | authorization(?:\\*["'])?\s*[:=]\s*(?:\\*["'])?(?:(?:bearer|basic|token|apikey)\s+)?[^\s,;"']+
+ | bearer\s+[^\s,;"']+
+ | (?:password|passwd|pwd|secret|api[_\ -]?key|token)(?:\\*["'])?\s*[:=]\s*
+   (?: (?P<quote>\\*["'])(?:[^\r\n]*?(?<!\\)(?P=quote)|[^\r\n]*)   # unterminated: hide the rest of the line
+     | [^\s,;"'][^\s,;]* )
  | AIza[\w-]{20,}
  | gh[pousr]_[A-Za-z0-9]{20,} | github_pat_\w{20,}
  | (?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}
