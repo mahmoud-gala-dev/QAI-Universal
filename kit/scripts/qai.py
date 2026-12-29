@@ -8,7 +8,20 @@ KIT=Path(__file__).resolve().parents[1]
 ROOT=KIT.parent if KIT.name=='.qa-intelligence' else Path.cwd()
 STATUSES={'Pass','Fail','Blocked','Not run','N/A'}
 SAFE_ID=re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,100}$')
-SECRET=re.compile(r'(?i)(bearer\s+\S+|AIza[\w-]{20,}|(?:password|api[_ -]?key|access[_ -]?token|authorization)\s*[:=]\s*[^\s,;]+)')
+# Best-effort redaction. Order matters: whole blocks and headers first, then single values.
+# \\* tolerates the escaped quotes produced when findings are JSON-encoded more than once.
+SECRET=re.compile(r"""(?ix)
+ -----BEGIN[A-Z\ ]*PRIVATE\ KEY-----(?:[\s\S]*?-----END[A-Z\ ]*PRIVATE\ KEY-----|[\s\S]*)
+ | authorization(?:\\*["'])?\s*[:=]\s*(?:\\*["'])?(?:(?:bearer|basic|token|apikey)\s+)?[^\s,;"'\\]+
+ | bearer\s+[^\s,;"'\\]+
+ | (?:password|passwd|pwd|secret|api[_\ -]?key|token)(?:\\*["'])?\s*[:=]\s*(?:\\*"[^"\r\n]*?\\*"|\\*'[^'\r\n]*?\\*'|[^\s,;"'\\}\]]+)
+ | AIza[\w-]{20,}
+ | gh[pousr]_[A-Za-z0-9]{20,} | github_pat_\w{20,}
+ | (?<![A-Za-z0-9])sk-[A-Za-z0-9_-]{20,}
+ | AKIA[0-9A-Z]{16}
+ | eyJ[\w-]{5,}\.[\w-]{5,}\.[\w-]{5,}
+ | (?<=://)[^\s/:@"']{1,200}:[^\s/@"']{1,200}(?=@)
+""")
 def now(): return dt.datetime.now(dt.timezone.utc).isoformat()
 def clean(s): return SECRET.sub('[REDACTED]',str(s))[:12000]
 def esc(s): return html.escape(clean(s),quote=True)
@@ -105,6 +118,20 @@ def origin(url):
  return f'{u.scheme}://{u.netloc}'
 def local_url(url):return urllib.parse.urlsplit(url).hostname in ('localhost','127.0.0.1','::1')
 
+def egress_proxy(allowed,browser='chromium'):
+ """Send everything except the approved targets to a closed proxy port.
+
+ Chromium and WebKit are limited to approved host:port pairs. Playwright's Firefox
+ matches bypass entries by host only, so other ports on an approved host stay reachable.
+ """
+ if browser=='firefox':return {'server':'http://127.0.0.1:9','bypass':','.join(sorted({urllib.parse.urlsplit(o).hostname for o in allowed}))}
+ hosts=[]
+ for o in sorted(allowed):
+  u=urllib.parse.urlsplit(o);host='[::1]' if u.hostname=='::1' else u.hostname
+  hosts.append(f'{host}:{u.port or (443 if u.scheme=="https" else 80)}')
+ # <-loopback> must come first, otherwise it overrides the approved loopback entries.
+ return {'server':'http://127.0.0.1:9','bypass':','.join(['<-loopback>',*hosts])}
+
 def validate_plan_cases(cases):
  ids=[c.get('id') for c in cases]
  if not cases or len(ids)!=len(set(ids)) or any(not isinstance(i,str) or not SAFE_ID.fullmatch(i) for i in ids):raise ValueError('Missing or invalid case IDs')
@@ -159,6 +186,8 @@ def run_tests(root,run,plan,only=None):
      browser_name=c.get('browser','chromium'); viewport=c.get('viewport',{'width':1280,'height':800})
      if browser_name not in {'chromium','firefox','webkit'} or not all(isinstance(viewport.get(k),int) and 240<=viewport[k]<=3840 for k in ('width','height')):raise ValueError('Invalid browser or viewport')
      if browser_name!='chromium':opt.pop('executable_path',None)
+     # Redirect hops and some browser requests never reach ctx.route, so also block egress at the network layer.
+     if fixture is None:opt['proxy']=egress_proxy(allowed,browser_name)
      browser=getattr(pw,browser_name).launch(**opt); ctx_opts=dict(viewport=viewport,service_workers='block',accept_downloads=False,locale=c.get('locale','en-US'),device_scale_factor=1)
      if plan.get('captureVideo') is True:ctx_opts.update(record_video_dir=str(folder/'video'),record_video_size=viewport)
      ctx=browser.new_context(**ctx_opts)

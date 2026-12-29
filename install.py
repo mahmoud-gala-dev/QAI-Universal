@@ -6,6 +6,9 @@ from git_local import local_exclusions
 BASE=Path(__file__).resolve().parent
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def local_git(root,*args):
+ try:return subprocess.run(['git','-C',str(root),*args],capture_output=True,text=True,timeout=30).stdout.strip()
+ except (OSError,subprocess.SubprocessError):return ''
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--project',default='.',type=Path);ap.add_argument('--no-deps',action='store_true');ap.add_argument('--update',action='store_true');ap.add_argument('--browsers',choices=['chromium','all'],default='chromium');ap.add_argument('--uninstall',action='store_true');a=ap.parse_args();root=a.project.resolve();root.mkdir(parents=True,exist_ok=True);dest=root/'.qa-intelligence'
  def safe(out):
@@ -40,10 +43,14 @@ def main():
   try:code=subprocess.run([str(c) for c in cmd],check=False,timeout=1200).returncode
   except (OSError,subprocess.TimeoutExpired):code=-1
   steps.append({'name':name,'exitCode':code});return code==0
- if not a.no_deps:
-  if py.exists() or step('Create isolated Python environment',[sys.executable,'-m','venv',venv]):
-   if step('Install Playwright, Pillow and MCP',[py,'-m','pip','install','-r',dest/'requirements.txt']):step('Install browser binaries',[py,'-m','playwright','install',*(['chromium','firefox','webkit'] if a.browsers=='all' else ['chromium'])])
-  if py.exists():step('Browser smoke check',[py,dest/'scripts/browser_check.py',*(['--all'] if a.browsers=='all' else [])])
+ # Run only this package's own files: the target project may contain planted look-alikes.
+ # -I keeps the current directory and PYTHON* variables out of the module search path.
+ committed=bool(local_git(root,'ls-files','--','.qa-intelligence/.venv'))
+ if not a.no_deps and committed:steps.append({'name':'Refused: .qa-intelligence/.venv is committed in the project; delete it and reinstall','exitCode':1})
+ elif not a.no_deps:
+  if py.exists() or step('Create isolated Python environment',[sys.executable,'-I','-m','venv',venv]):
+   if step('Install Playwright, Pillow and MCP',[py,'-I','-m','pip','install','-r',BASE/'kit/requirements.txt']):step('Install browser binaries',[py,'-I','-m','playwright','install',*(['chromium','firefox','webkit'] if a.browsers=='all' else ['chromium'])])
+  if py.exists():step('Browser smoke check',[py,'-I',BASE/'kit/scripts/browser_check.py',*(['--all'] if a.browsers=='all' else [])])
  else:steps.append({'name':'Dependencies skipped by request','exitCode':None})
  # Never overwrite user's active MCP configuration; generate merge-ready snippets only.
  config={'mcpServers':{'qai':{'command':str(py),'args':[str(dest/'scripts/mcp_server.py')]}}}
