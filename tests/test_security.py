@@ -1,3 +1,4 @@
+import re
 """Regression tests for the 2026-12 security review."""
 import json,subprocess,sys,tempfile,threading,unittest,urllib.error,urllib.request
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -77,5 +78,16 @@ class Installer(Temp):
             install.main()
         used=[Path(x) for c in calls for x in c if x.endswith(('requirements.txt','browser_check.py'))]
         self.assertTrue(all(p.is_relative_to(BASE/'kit') for p in used),used)
+
+class SkillPackage(unittest.TestCase):
+    def test_every_referenced_qai_file_exists_after_install(self):
+        base=Path(__file__).resolve().parents[1]
+        for skill in (base/'skills').glob('*/SKILL.md'):
+            text=skill.read_text(encoding='utf-8')
+            for rel in re.findall(r'\.qa-intelligence/((?:references|templates|scripts)/[\w.-]*\w)',text):
+                with self.subTest(skill=skill.parent.name,path=rel):self.assertTrue((base/'kit'/rel).is_file())
+            with self.subTest(skill=skill.parent.name):
+                self.assertNotRegex(text,r'(?<![\w/.-])(?:references|templates|scripts)/')
+                self.assertRegex(text,r'\A---\nname: '+skill.parent.name+r'\ndescription: ')
 
 if __name__=='__main__':unittest.main()

@@ -1,5 +1,7 @@
 # QAI Universal 0.2.0 — actual engineering validation
 
+> Historical record for 0.2.0. Current security review and test status: [SECURITY-REVIEW-2026-12.md](SECURITY-REVIEW-2026-12.md).
+
 Status: **locally verified core; NOT READY for unconditional production certification**. This is a substantive upgrade of 0.1.0, not a claim of universal coverage. Environment: Linux, Python 3.13.5, Playwright 1.57.0, Pillow 12.3.0, system Chromium. Test commands and raw outputs are included.
 
 ## Results

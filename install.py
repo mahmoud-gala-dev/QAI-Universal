@@ -10,7 +10,7 @@ def local_git(root,*args):
  try:return subprocess.run(['git','-C',str(root),*args],capture_output=True,text=True,timeout=30).stdout.strip()
  except (OSError,subprocess.SubprocessError):return ''
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--project',default='.',type=Path);ap.add_argument('--no-deps',action='store_true');ap.add_argument('--update',action='store_true');ap.add_argument('--browsers',choices=['chromium','all'],default='chromium');ap.add_argument('--uninstall',action='store_true');a=ap.parse_args();root=a.project.resolve();root.mkdir(parents=True,exist_ok=True);dest=root/'.qa-intelligence'
+ ap=argparse.ArgumentParser();ap.add_argument('--project',default='.',type=Path);ap.add_argument('--no-deps',action='store_true');ap.add_argument('--update',action='store_true');ap.add_argument('--reuse-venv',action='store_true');ap.add_argument('--browsers',choices=['chromium','all'],default='chromium');ap.add_argument('--uninstall',action='store_true');a=ap.parse_args();root=a.project.resolve();root.mkdir(parents=True,exist_ok=True);dest=root/'.qa-intelligence'
  def safe(out):
   cur=out
   while cur!=root:
@@ -45,10 +45,16 @@ def main():
   steps.append({'name':name,'exitCode':code});return code==0
  # Run only this package's own files: the target project may contain planted look-alikes.
  # -I keeps the current directory and PYTHON* variables out of the module search path.
+ # Kept outside the project so that project files cannot vouch for their own environment.
+ record=Path(os.environ.get('QAI_HOME') or Path.home()/'.qai')/'venvs.json'
+ try:trusted=[str(x) for x in json.loads(record.read_text(encoding='utf-8'))]
+ except (OSError,ValueError,TypeError):trusted=[]
  committed=bool(local_git(root,'ls-files','--','.qa-intelligence/.venv'))
  if not a.no_deps and committed:steps.append({'name':'Refused: .qa-intelligence/.venv is committed in the project; delete it and reinstall','exitCode':1})
+ elif not a.no_deps and venv.exists() and str(venv) not in trusted and not a.reuse_venv:steps.append({'name':'Refused: existing .qa-intelligence/.venv was not created by this installer on this computer; delete it, or pass --reuse-venv if you created it','exitCode':1})
  elif not a.no_deps:
   if py.exists() or step('Create isolated Python environment',[sys.executable,'-I','-m','venv',venv]):
+   record.parent.mkdir(parents=True,exist_ok=True);record.write_text(json.dumps(sorted({*trusted,str(venv)}),indent=1),encoding='utf-8')
    if step('Install Playwright, Pillow and MCP',[py,'-I','-m','pip','install','-r',BASE/'kit/requirements.txt']):step('Install browser binaries',[py,'-I','-m','playwright','install',*(['chromium','firefox','webkit'] if a.browsers=='all' else ['chromium'])])
   if py.exists():step('Browser smoke check',[py,'-I',BASE/'kit/scripts/browser_check.py',*(['--all'] if a.browsers=='all' else [])])
  else:steps.append({'name':'Dependencies skipped by request','exitCode':None})

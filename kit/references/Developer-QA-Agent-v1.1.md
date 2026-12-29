@@ -1,5 +1,5 @@
 # Developer QA Agent — Execute, Verify & Deliver
-**Version 1.1 | Developer pre-QA verification | Full-stack / Playwright | Medmaintain pilot**
+**Version 1.1 | Developer pre-QA verification | Full-stack / Playwright**
 
 ## START HERE — Execution instruction for the coding agent
 
