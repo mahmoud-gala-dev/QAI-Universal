@@ -49,5 +49,5 @@ def main():
  config={'mcpServers':{'qai':{'command':str(py),'args':[str(dest/'scripts/mcp_server.py')]}}}
  snippet=safe(dest/'mcp-config.example.json');snippet.write_text(json.dumps(config,indent=2),encoding='utf-8')
  codex=safe(dest/'codex-config.example.toml');codex.write_text('[mcp_servers.qai]\ncommand = '+json.dumps(str(py))+'\nargs = ['+json.dumps(str(dest/'scripts/mcp_server.py'))+']\n',encoding='utf-8')
- marker.write_text(json.dumps({'version':'0.4.0','gitProtection':git_status,'hashes':hashes,'managed':sorted(hashes),'skipped':skipped,'steps':steps},indent=2),encoding='utf-8');print('Installed:',len(written),'conflicts:',skipped);print('Setup:',steps);return int(bool(skipped) or git_status.get('state')=='Needs review' or any(s['exitCode'] not in (0,None) for s in steps))
+ marker.write_text(json.dumps({'version':'0.5.0','gitProtection':git_status,'hashes':hashes,'managed':sorted(hashes),'skipped':skipped,'steps':steps},indent=2),encoding='utf-8');print('Installed:',len(written),'conflicts:',skipped);print('Setup:',steps);return int(bool(skipped) or git_status.get('state')=='Needs review' or any(s['exitCode'] not in (0,None) for s in steps))
 if __name__=='__main__':sys.exit(main())

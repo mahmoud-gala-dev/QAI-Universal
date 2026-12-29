@@ -18,3 +18,6 @@ When user requests first audit, Phase 1, or discovery/OpenSpec proposals, route 
 
 ## Unified v0.4
 Default Deep Audit; invoke qa-case-intelligence and qa-resource-optimizer; read templates/resource-policy.json. First audit reads sources, imports catalogs, maps requirements, runs tests, creates OpenSpec and stops. Second audit: after EVERY authorized correction reanalyze the whole project and execute full applicable regression on changed build; record module coverage, commands, evidence and gaps. Cache unchanged source analysis only, not execution. Analyze every finding with Gemini through ai_batch.py after reviewed consent and valid key; record pending on outage/limit. No video unless explicitly requested. Verify local Git protection; OpenSpec remains under native tracking policy.
+
+## v0.5 predictive review
+In a full audit after importing cases, run qa-bug-memory then qa-requirement-gap and qa-tester-simulator. Design coverage using qa-business-logic, qa-state-transition and qa-cross-module. Apply qa-concurrency, qa-arabic-localization, qa-visual-regression and qa-test-mutation where relevant and authorized. Document exclusions. Route every candidate through qa-false-positive-review before OpenSpec confirmation. Finish with qa-release-gate. Never convert a suggestion into execution evidence.

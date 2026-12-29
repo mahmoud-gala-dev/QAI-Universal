@@ -8,3 +8,8 @@ Use qa-openspec-audit for FIRST_AUDIT; after explicit separate approval use qa-o
 
 ## v0.4
 Case definitions: `PY .qa-intelligence/scripts/case_catalog.py RUN CASES.tsv` (CSV/TSV/JSON), separate from result imports. Gemini batch: `PY .qa-intelligence/scripts/ai_batch.py RUN` preview; use --consent --review-sha HASH only after reviewing and supplying GEMINI_API_KEY securely, or local control center. Regenerate Material dashboard with report RUN. Default Deep Audit requires full-project reanalysis after every correction. Keep OpenSpec normally tracked; inspect installed.json gitProtection; never force-add reports.
+
+## v0.5 — 46 skills and local regression review
+With the installed Python environment, create a new run, map requirements and import cases using `python .qa-intelligence/scripts/case_catalog.py RUN CASES.tsv`. Use stable IDs for reorder-safe imports. Anonymous cases still use row numbers. Arabic headers include المعرف, العنوان, الخطوات, النتيجة المتوقعة, الدور and المتطلبات. Existing attempts are preserved. Changed definitions with the same ID remain conflicts.
+
+Run `python .qa-intelligence/scripts/predictive.py RUN` with the actual run directory. It writes regression-review.json there. It reads earlier sibling runs in the same authorized project, checks evidence and groups confirmed failures by defect, original test and requirements. Run count measures historical appearances, not independent recurrences. Matches by test ID or shared requirement need human review. Coverage gaps describe mappings only. Review skipped runs and regenerate after changing mappings. No cloud, automatic repair or change to readiness. The specialist workflows require an agent and appropriate project tooling.
