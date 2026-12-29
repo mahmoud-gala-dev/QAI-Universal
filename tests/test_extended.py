@@ -1,5 +1,6 @@
 import json, os, re, sqlite3, subprocess, sys, tempfile, threading, unittest, urllib.request, urllib.error
 from pathlib import Path
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from unittest.mock import patch
 BASE=Path(__file__).resolve().parents[1];sys.path.insert(0,str(BASE/'kit/scripts'))
@@ -60,7 +61,7 @@ class Case(unittest.TestCase):
  def test_open_question_blocks_gate(self):
   d=self.data();d['project'].update(inventoryComplete=True,environment='test',scope='fixture');d['tests']=[{'id':'TC','status':'N/A','reason':'not applicable'}];d['questions']=[{'id':'Q','status':'Pending'}];self.assertEqual(qai.readiness(d,self.run)[0],'NOT READY')
  def test_report_escapes_xss(self):
-  d=self.data();d['project']['name']='<script>alert(1)</script>';qai.save(self.run/'report.json',d);path=qai.render(self.run);self.assertIn('&lt;script&gt;',path.read_text());self.assertNotIn('<script>alert(1)',path.read_text())
+  d=self.data();d['project']['name']='<script>alert(1)</script>';qai.save(self.run/'report.json',d);path=qai.render(self.run);self.assertIn('&lt;script&gt;',path.read_text(encoding='utf-8'));self.assertNotIn('<script>alert(1)',path.read_text(encoding='utf-8'))
  def test_all_dashboard_links(self):
   self.import_('json-cases',{'cases':[{'id':'A','status':'Fail'}]});
   from html.parser import HTMLParser
@@ -68,12 +69,14 @@ class Case(unittest.TestCase):
    def __init__(self):super().__init__();self.links=[]
    def handle_starttag(self,tag,attrs):self.links += [v for k,v in attrs if k in ('href','src') and v]
   for p in (self.run/'dashboard').rglob('*.html'):
-   l=Links();l.feed(p.read_text());
+   l=Links();l.feed(p.read_text(encoding='utf-8'));
    for href in l.links:self.assertTrue((p.parent/href.split('#')[0]).resolve().exists(),href)
  def test_db_readonly_assertions(self):
   p=self.root/'fixture.db';
-  with sqlite3.connect(p) as c:c.execute('create table demo(id integer primary key)');c.execute('insert into demo values (1)')
-  plan={'authorizedTestEnvironment':True,'cases':[{'id':'DB-1','layer':'Database','database':'fixture.db','query':'SELECT count(*) FROM demo','expectedRows':[[1]]},{'id':'DB-2','layer':'Database','database':'fixture.db','query':'SELECT id FROM demo','expectedRows':[[2]]},{'id':'DB-3','layer':'Database','database':'fixture.db','query':'DELETE FROM demo','expectedRows':[]}]};self.assertEqual([x['status'] for x in data_checks.execute(self.root,self.run,plan)],['Pass','Fail','Blocked']);self.assertEqual(sqlite3.connect(p).execute('select count(*) from demo').fetchone()[0],1)
+  with closing(sqlite3.connect(p)) as c:
+   c.execute('create table demo(id integer primary key)');c.execute('insert into demo values (1)');c.commit()
+  plan={'authorizedTestEnvironment':True,'cases':[{'id':'DB-1','layer':'Database','database':'fixture.db','query':'SELECT count(*) FROM demo','expectedRows':[[1]]},{'id':'DB-2','layer':'Database','database':'fixture.db','query':'SELECT id FROM demo','expectedRows':[[2]]},{'id':'DB-3','layer':'Database','database':'fixture.db','query':'DELETE FROM demo','expectedRows':[]}]};self.assertEqual([x['status'] for x in data_checks.execute(self.root,self.run,plan)],['Pass','Fail','Blocked'])
+  with closing(sqlite3.connect(p)) as c:self.assertEqual(c.execute('select count(*) from demo').fetchone()[0],1)
  def test_api_mutation_guard(self):
   with self.assertRaises(ValueError):data_checks.api_case('http://127.0.0.1:8000',{'method':'DELETE','path':'/x','expectedStatus':200})
  def test_api_target_guard(self):
@@ -100,16 +103,16 @@ class Case(unittest.TestCase):
   self.assertEqual(post('/api/connect',{},False)[0],403)
   with patch('server.gemini',return_value='mock AI answer') as model:
    self.assertEqual(post('/api/connect',{'key':'fake','model':'gemini-test'})[0],200);self.assertEqual(post('/api/analyze',{'id':'BUG-1','text':'x','consent':False})[0],400);self.assertEqual(post('/api/analyze',{'id':'BUG-1','text':'x','consent':True})[0],200);self.assertEqual(model.call_count,2)
-  self.assertEqual(self.data()['issues'][0]['aiAnalysis'],'mock AI answer');self.assertNotIn('fake',(self.run/'report.json').read_text())
+  self.assertEqual(self.data()['issues'][0]['aiAnalysis'],'mock AI answer');self.assertNotIn('fake',(self.run/'report.json').read_text(encoding='utf-8'))
  def test_installer_preserves_edits(self):
-  command=[sys.executable,str(BASE/'install.py'),'--project',str(self.root),'--no-deps'];subprocess.run(command,check=True,capture_output=True);p=self.root/'.claude/skills/qa-orchestrator/SKILL.md';p.write_text('my edited skill');r=subprocess.run(command+['--update'],capture_output=True);self.assertNotEqual(r.returncode,0);self.assertEqual(p.read_text(),'my edited skill');subprocess.run(command+['--uninstall'],check=True,capture_output=True);self.assertEqual(p.read_text(),'my edited skill');self.assertTrue(self.run.exists())
+  command=[sys.executable,str(BASE/'install.py'),'--project',str(self.root),'--no-deps'];subprocess.run(command,check=True,capture_output=True);p=self.root/'.claude/skills/qa-orchestrator/SKILL.md';p.write_text('my edited skill');r=subprocess.run(command+['--update'],capture_output=True);self.assertNotEqual(r.returncode,0);self.assertEqual(p.read_text(encoding='utf-8'),'my edited skill');subprocess.run(command+['--uninstall'],check=True,capture_output=True);self.assertEqual(p.read_text(encoding='utf-8'),'my edited skill');self.assertTrue(self.run.exists())
  def test_mcp_snippets(self):
   subprocess.run([sys.executable,str(BASE/'install.py'),'--project',str(self.root),'--no-deps'],check=True,capture_output=True);data=qai.load(self.root/'.qa-intelligence/mcp-config.example.json');self.assertIn('qai',data['mcpServers']);self.assertFalse((self.root/'.cursor/mcp.json').exists())
 
 class Acceptance(Case):
  def test_handoff_snapshot(self):
   import handoff
-  file=handoff.create(self.run,'claude','cursor','summary','run tests');d=qai.load(file);self.assertEqual(d['from'],'claude');self.assertEqual(d['to'],'cursor');self.assertIn('reportHash',d);qai.render(self.run);self.assertIn(d['id'],(self.run/'dashboard/pages/agent-handoffs.html').read_text())
+  file=handoff.create(self.run,'claude','cursor','summary','run tests');d=qai.load(file);self.assertEqual(d['from'],'claude');self.assertEqual(d['to'],'cursor');self.assertIn('reportHash',d);qai.render(self.run);self.assertIn(d['id'],(self.run/'dashboard/pages/agent-handoffs.html').read_text(encoding='utf-8'))
  def test_advanced_install_requires_approval(self):
   import bootstrap_tools
   with self.assertRaises(ValueError):bootstrap_tools.install(self.root,'full',False)
@@ -123,11 +126,11 @@ class Acceptance(Case):
  def test_dashboard_browser_filter(self):
   if os.getenv('QAI_SKIP_BROWSER'):self.skipTest('Browser explicitly skipped')
   from playwright.sync_api import sync_playwright,expect
-  self.import_('json-cases',{'cases':[{'id':'alpha','status':'Fail'},{'id':'beta','status':'Pass'}]});pagefile=self.run/'dashboard/pages/test-cases.html';js=(self.run/'dashboard/assets/app.js').read_text()
+  self.import_('json-cases',{'cases':[{'id':'alpha','status':'Fail'},{'id':'beta','status':'Pass'}]});pagefile=self.run/'dashboard/pages/test-cases.html';js=(self.run/'dashboard/assets/app.js').read_text(encoding='utf-8')
   with sync_playwright() as pw:
    opts={'headless':True};exe=os.getenv('QAI_BROWSER_EXECUTABLE');
    if exe:opts['executable_path']=exe
-   browser=pw.chromium.launch(**opts);page=browser.new_page();page.set_content(pagefile.read_text().replace('Content-Security-Policy','X-Test-Policy'));page.add_script_tag(content=js);page.locator('#search').fill('alpha');expect(page.locator('[data-record]:visible')).to_have_count(1);expect(page.locator('[data-record]:visible')).to_contain_text('alpha');browser.close()
+   browser=pw.chromium.launch(**opts);page=browser.new_page();page.set_content(pagefile.read_text(encoding='utf-8').replace('Content-Security-Policy','X-Test-Policy'));page.add_script_tag(content=js);page.locator('#search').fill('alpha');expect(page.locator('[data-record]:visible')).to_have_count(1);expect(page.locator('[data-record]:visible')).to_contain_text('alpha');browser.close()
  def test_fix_requires_every_linked_test_pass(self):
   d=self.data();p=self.run/'evidence/a.txt';p.parent.mkdir();p.write_text('proof');ev=qai.add_evidence(d,self.run,p,'proof','Execution');a={'status':'Fail','build':'old','evidenceIds':[ev]};b={'status':'Pass','build':'new','evidenceIds':[ev]};d['tests']=[{'id':'A','status':'Pass','actual':'pass','evidenceIds':[ev],'attempts':[a,b]},{'id':'B','status':'Fail','actual':'fail','evidenceIds':[ev],'attempts':[a]}];d['issues']=[{'id':'BUG-X','classification':'Defect','status':'Fixed verified','beforeBuild':'old','afterBuild':'new','retestIds':['A'],'testIds':['A','B'],'regressionReason':'fixture','appliedFix':'x','changedFiles':['x.py']}];self.assertIn('BUG-X: fix verification rejected',qai.validate(d,self.run))
 

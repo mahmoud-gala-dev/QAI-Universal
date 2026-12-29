@@ -1,0 +1,1 @@
+{"profile":"Deep Audit","automaticGemini":true,"requireReviewedConsent":true,"fullProjectReanalysisAfterEveryFix":true,"fullApplicableRegressionAfterEveryFix":true,"captureVideo":false,"analyzeVideo":false,"geminiMaxRequestsPerRun":30}

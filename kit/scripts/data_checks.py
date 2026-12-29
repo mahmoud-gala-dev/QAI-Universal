@@ -1,6 +1,7 @@
 """Explicit local API and read-only SQLite assertions; no production targets."""
 import hashlib, json, os, sqlite3, urllib.request, urllib.error, urllib.parse, uuid
 from pathlib import Path
+from contextlib import closing
 import qai
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs):return None
@@ -35,7 +36,7 @@ def db_case(root,c):
  def auth(code,a,b,db,src):
   if code==sqlite3.SQLITE_FUNCTION and str(b).lower() not in {'count','sum','avg','min','max','coalesce','length','lower','upper','abs','typeof'}:return sqlite3.SQLITE_DENY
   return sqlite3.SQLITE_OK if code in allowed else sqlite3.SQLITE_DENY
- with sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=3) as conn:
+ with closing(sqlite3.connect(p.as_uri()+'?mode=ro',uri=True,timeout=3)) as conn:
   conn.set_authorizer(auth);counter=[0]
   def progress():
    counter[0]+=1;return int(counter[0]>1000)

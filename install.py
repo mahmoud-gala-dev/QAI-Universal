@@ -2,6 +2,7 @@
 """Project-scoped installation; only replace unchanged QAI-owned files."""
 import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
+from git_local import local_exclusions
 BASE=Path(__file__).resolve().parent
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -31,6 +32,9 @@ def main():
  for loc in ['.claude/skills','.agents/skills','.agent/skills','.cursor/skills']:
   for p in (BASE/'skills').rglob('SKILL.md'):put(p,root/loc/p.relative_to(BASE/'skills'))
  for n in ['START-QA.cmd','CHECK-ENVIRONMENT.cmd','INSTALL-ADVANCED.cmd','start-qa.sh']:put(BASE/n,root/n)
+ try:git_status=local_exclusions(root,hashes)
+ except (OSError,RuntimeError,ValueError,subprocess.SubprocessError) as e:git_status={'state':'Needs review','error':str(e)}
+ print('Local Git protection:',git_status)
  venv=safe(dest/'.venv');py=venv/('Scripts/python.exe' if os.name=='nt' else 'bin/python');steps=[]
  def step(name,cmd):
   try:code=subprocess.run([str(c) for c in cmd],check=False,timeout=1200).returncode
@@ -45,5 +49,5 @@ def main():
  config={'mcpServers':{'qai':{'command':str(py),'args':[str(dest/'scripts/mcp_server.py')]}}}
  snippet=safe(dest/'mcp-config.example.json');snippet.write_text(json.dumps(config,indent=2),encoding='utf-8')
  codex=safe(dest/'codex-config.example.toml');codex.write_text('[mcp_servers.qai]\ncommand = '+json.dumps(str(py))+'\nargs = ['+json.dumps(str(dest/'scripts/mcp_server.py'))+']\n',encoding='utf-8')
- marker.write_text(json.dumps({'version':'0.3.0','hashes':hashes,'managed':sorted(hashes),'skipped':skipped,'steps':steps},indent=2),encoding='utf-8');print('Installed:',len(written),'conflicts:',skipped);print('Setup:',steps);return int(bool(skipped) or any(s['exitCode'] not in (0,None) for s in steps))
+ marker.write_text(json.dumps({'version':'0.4.0','gitProtection':git_status,'hashes':hashes,'managed':sorted(hashes),'skipped':skipped,'steps':steps},indent=2),encoding='utf-8');print('Installed:',len(written),'conflicts:',skipped);print('Setup:',steps);return int(bool(skipped) or git_status.get('state')=='Needs review' or any(s['exitCode'] not in (0,None) for s in steps))
 if __name__=='__main__':sys.exit(main())
