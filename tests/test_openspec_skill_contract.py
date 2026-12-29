@@ -20,7 +20,7 @@ class OpenSpecSkillContract(unittest.TestCase):
                     dst = root / host / name / "SKILL.md"
                     self.assertEqual(src.read_bytes(), dst.read_bytes())
             self.assertTrue((root / ".qa-intelligence/references/OPENSPEC-CLOSED-LOOP.md").is_file())
-            self.assertEqual(json.loads((root / ".qa-intelligence/installed.json").read_text())["version"], "0.4.0")
+            self.assertEqual(json.loads((root / ".qa-intelligence/installed.json").read_text())["version"], "0.5.0")
     def test_orchestrator_routes_both_phases(self):
         content = (ROOT / "skills/qa-orchestrator/SKILL.md").read_text(encoding="utf-8")
         for name in SKILLS:

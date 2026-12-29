@@ -1,6 +1,6 @@
 # QAI Universal — Cross-Agent Quality Assurance Intelligence
 
-**0.4.0 · unified Material dashboard, clean install and case intelligence**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. Read `docs/VALIDATION.md` for what was actually tested and what remains.
+**0.5.0 · predictive regression review and bilingual catalogs**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. Read `docs/VALIDATION.md` for what was actually tested and what remains.
 
 ## Install from Git / تثبيت
 Prerequisites: Git, Python 3.10+ (3.11/3.12 recommended), permission to install dependencies and download Chromium. On Linux you may also need browser system libraries (`python -m playwright install-deps chromium` only with approval). No globally installed Node tools are required by the core; existing project Playwright CLI/Test and advanced tools remain available to the agent if installed.
@@ -58,3 +58,8 @@ This update extends the installed Skills (four new skills, updated orchestration
 
 ## v0.4 unified update
 Use main and `python ../QAI-Universal/install.py --project . --update` for existing installs. No forced replacement of user edits. 37 skills. case_catalog.py imports CSV/TSV/JSON definitions as Not run; source hierarchy and derivation in qa-case-intelligence. Material-inspired offline charts, filters, Arabic navigation/RTL, theme toggle, OpenSpec and resource pages; use report RUN to regenerate prior reports. Control center supports reviewed-consent batch Gemini with configurable cap, cache and provider tokens, not autonomous cloud transmission. Default Deep Audit full project reanalysis and full applicable regression after every repair is an agent-driven requirement, not independent semantic engine. Video off by default. Git exclusions apply to owned QAI paths, not OpenSpec. See docs/V04-VALIDATION.md. Install official OpenSpec only with approval.
+
+## v0.5 — 46 skills and local regression review
+With the installed Python environment, create a new run, map requirements and import cases using `python .qa-intelligence/scripts/case_catalog.py RUN CASES.tsv`. Use stable IDs for reorder-safe imports. Anonymous cases still use row numbers. Arabic headers include المعرف, العنوان, الخطوات, النتيجة المتوقعة, الدور and المتطلبات. Existing attempts are preserved. Changed definitions with the same ID remain conflicts.
+
+Run `python .qa-intelligence/scripts/predictive.py RUN` with the actual run directory. It writes regression-review.json there. It reads earlier sibling runs in the same authorized project, checks evidence and groups confirmed failures by defect, original test and requirements. Run count measures historical appearances, not independent recurrences. Matches by test ID or shared requirement need human review. Coverage gaps describe mappings only. Review skipped runs and regenerate after changing mappings. No cloud, automatic repair or change to readiness. The specialist workflows require an agent and appropriate project tooling.
