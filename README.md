@@ -1,6 +1,6 @@
 # QAI Universal — Cross-Agent Quality Assurance Intelligence
 
-**0.2.0 · expanded, locally verified engineering release**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. Read `docs/VALIDATION.md` for what was actually tested and what remains.
+**0.3.0 · OpenSpec closed-loop Agent Skills update**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. Read `docs/VALIDATION.md` for what was actually tested and what remains.
 
 ## Install from Git / تثبيت
 Prerequisites: Git, Python 3.10+ (3.11/3.12 recommended), permission to install dependencies and download Chromium. On Linux you may also need browser system libraries (`python -m playwright install-deps chromium` only with approval). No globally installed Node tools are required by the core; existing project Playwright CLI/Test and advanced tools remain available to the agent if installed.
@@ -9,7 +9,7 @@ From a **target project root** (do not clone into an unrelated source tree if yo
 
 ```sh
 # Clone the published QAI repository into a separate directory. Replace the URL with its actual published URL.
-git clone https://github.com/mahmoud-gala-dev/QAI-Universal.git ../QAI-Universal  # after the source branch is published
+git clone --branch qai-v0.3.0 https://github.com/mahmoud-gala-dev/QAI-Universal.git ../QAI-Universal
 python ../QAI-Universal/install.py --project .
 ```
 
@@ -51,4 +51,7 @@ Use the generated instructions in `docs/MCP.md`. The adapter is intentionally li
 
 Run `python -m unittest discover -s tests -v` from source root using an interpreter with Playwright and Pillow; install core requirements and Chromium first. `python tests/accept_external.py` separately attempts real browser-over-HTTP, MCP handshake and Gemini (requires explicit live credentials); the last can incur API charges. See `docs/VALIDATION.md` and `docs/acceptance-matrix.md`. CI is configured for Windows, Linux and macOS, not verified remotely yet.
 
-This source archive is locally packaged. The target GitHub repository exists but source publication was not completed from the build container. Review the files and use `PUBLISH-TO-GITHUB.cmd` on Windows (Git must be installed and authenticated), or clone the target repo into a separate folder and copy the curated source. The script creates a separate branch `qai-v0.2.0`, commits and pushes without force or automatic merge. It excludes the project-specific pilot passage when publishing to the public repository. Never publish customer reports, secrets, venv, raw production traces or test credentials. The script is provided but Windows execution has not been verified. Only install from a reviewed published commit/tag, not an incomplete README-only repository.
+The v0.3.0 source is published on a dedicated branch; main is not the installation target. Historical publication scripts target v0.2.0 and are not update commands. Never publish customer reports or credentials. Review source before installation.
+
+## v0.3.0: two-pass OpenSpec QA
+This update extends the installed Skills (four new skills, updated orchestration and guards) while retaining the v0.2.0 execution engine. See [workflow contract](kit/references/OPENSPEC-CLOSED-LOOP.md) and [update/run prompts](docs/OPENSPEC-WORKFLOW.md). Run install.py --project . --update from the target project using the new source checkout. Never overwrite locally edited skills; resolve reported conflicts manually. Reload editor. First Audit discovers defects and creates validated OpenSpec changes without application edits. Second Audit requires explicit scoped authority, applies minimal fixes, retests all affected behavior and archives only verified changes. A blocked change remains active. OpenSpec CLI must be available and compatible; install/initialize only with permission. The new workflow is agent-driven, not a fully autonomous service. New live OpenSpec/agent acceptance is not yet verified; earlier core test results refer to v0.2.0.
