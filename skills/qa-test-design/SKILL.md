@@ -1,6 +1,6 @@
 ---
 name: qa-test-design
-description: "Designs traceable positive, negative, boundary, state, decision, integration and regression test cases."
+description: "Use when designing traceable positive, negative, boundary, state, decision, integration and regression test cases from approved requirements."
 ---
 # qa-test-design
 

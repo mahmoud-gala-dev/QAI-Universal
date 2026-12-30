@@ -1,6 +1,6 @@
 ---
 name: qa-accessibility
-description: "Audit accessibility using automated checks plus keyboard, focus, contrast and RTL verification."
+description: "Use when auditing web accessibility with automated axe/Lighthouse checks plus keyboard navigation, focus states, contrast and Arabic RTL checks."
 ---
 # qa-accessibility
 

@@ -1,6 +1,6 @@
 ---
 name: qa-performance
-description: "Measure scoped performance and responsiveness in an isolated test environment with documented baselines."
+description: "Use when measuring scoped performance and responsiveness in an isolated test environment against documented thresholds or baselines."
 ---
 # qa-performance
 

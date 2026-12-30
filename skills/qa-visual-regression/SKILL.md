@@ -1,6 +1,6 @@
 ---
 name: qa-visual-regression
-description: "Capture deterministic screenshots and compare them against reviewed, approved baselines."
+description: "Use when capturing deterministic screenshots with synthetic data and comparing them against reviewed, approved visual baselines."
 ---
 # qa-visual-regression
 

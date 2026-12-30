@@ -1,6 +1,6 @@
 ---
 name: qa-requirement-gap
-description: "Reconcile approved requirements, test catalog mappings and uncovered or conflicting behavior."
+description: "Use when reconciling approved requirements, test catalog mappings, stale executions and conflicting specs via regression-review.json."
 ---
 # qa-requirement-gap
 

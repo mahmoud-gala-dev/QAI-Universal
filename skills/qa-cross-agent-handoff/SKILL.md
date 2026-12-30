@@ -1,6 +1,6 @@
 ---
 name: qa-cross-agent-handoff
-description: "Transfer audit work across editors without losing evidence."
+description: "Use when transferring an active QA run across Claude Code, Cursor, Codex, Antigravity or a human reviewer without losing evidence."
 ---
 # qa-cross-agent-handoff
 

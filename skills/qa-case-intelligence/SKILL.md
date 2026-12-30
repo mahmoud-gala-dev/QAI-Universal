@@ -1,6 +1,6 @@
 ---
 name: qa-case-intelligence
-description: "Discover test-case sources, import catalogs and derive traceable executable scenarios without inventing requirements."
+description: "Use when discovering authoritative test-case sources, importing CSV/TSV/JSON catalogs and deriving traceable executable scenarios without inventing rules."
 ---
 # qa-case-intelligence
 

@@ -1,6 +1,6 @@
 ---
 name: qa-openspec-audit
-description: "First audit: discover and reproduce defects, preserve evidence and propose OpenSpec changes without changing application source."
+description: "Use when running First Audit (AUDIT_ONLY) to discover and reproduce defects, save evidence and propose OpenSpec changes without editing app source."
 ---
 # qa-openspec-audit
 

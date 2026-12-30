@@ -1,6 +1,6 @@
 ---
 name: qa-openspec-archive
-description: "Archive only authorized OpenSpec changes with verified final-build fixes, passing regression and native validation."
+description: "Use when archiving explicitly authorized OpenSpec changes after final-build fixes, passing regressions and native OpenSpec validation."
 ---
 # qa-openspec-archive
 

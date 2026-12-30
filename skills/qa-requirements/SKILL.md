@@ -1,6 +1,6 @@
 ---
 name: qa-requirements
-description: "Extracts approved requirements, acceptance criteria, business rules, OpenSpec mapping and unresolved decisions."
+description: "Use when extracting approved requirements, acceptance criteria, business rules, OpenSpec mappings and unresolved policy decisions."
 ---
 # qa-requirements
 

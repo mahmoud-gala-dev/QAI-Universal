@@ -1,6 +1,6 @@
 ---
 name: qa-openspec
-description: "Map approved requirements to tests and create validated OpenSpec defect proposals for the two-pass QA lifecycle."
+description: "Use when mapping approved requirements to tests and creating validated OpenSpec defect proposals for the two-pass QA lifecycle."
 ---
 # qa-openspec
 

@@ -1,6 +1,6 @@
 ---
 name: qa-cross-module
-description: "Trace data propagation, aggregates and side effects between dependent modules."
+description: "Use when tracing data propagation, summary totals, caches and side effects across dependent producer and consumer modules."
 ---
 # qa-cross-module
 

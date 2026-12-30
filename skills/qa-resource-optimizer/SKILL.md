@@ -1,6 +1,6 @@
 ---
 name: qa-resource-optimizer
-description: "Use full project reanalysis and budgeted Gemini batch analysis; keep video off by default."
+description: "Use when planning deep-audit reanalysis scope, caching unchanged source analysis, keeping video off by default and budgeting Gemini batch calls."
 ---
 # qa-resource-optimizer
 

@@ -1,6 +1,6 @@
 ---
 name: qa-playwright
-description: "Controls authorized local/staging browsers, writes and executes real Playwright tests and collects evidence."
+description: "Use when controlling authorized local or staging browsers to write and execute real Playwright scenarios and capture sanitized evidence."
 ---
 # qa-playwright
 

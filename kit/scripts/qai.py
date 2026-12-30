@@ -872,6 +872,12 @@ def render(run):
     (out / 'assets').mkdir(exist_ok=True)
     (out / 'assets/style.css').write_bytes((KIT / 'dashboard-assets/material.css').read_bytes())
     (out / 'assets/app.js').write_bytes((KIT / 'dashboard-assets/material.js').read_bytes())
+    fonts_src = KIT / 'dashboard-assets/fonts'
+    if fonts_src.is_dir():
+        fonts_dst = out / 'assets/fonts'
+        fonts_dst.mkdir(exist_ok=True)
+        for font_file in fonts_src.glob('*.woff2'):
+            (fonts_dst / font_file.name).write_bytes(font_file.read_bytes())
 
     gate, warnings = readiness(r, run)
     for issue in r['issues']:
@@ -887,24 +893,61 @@ def render(run):
     def fields(obj):
         return material.fields(obj, esc)
 
-    def rows(items, kind=''):
+    def rows(items, kind='', home_pre='../'):
         if not items:
-            return '<section>No records for this section. Absence of records does not mean verified or passed.</section>'
+            return (
+                '<div class="empty-state">'
+                '<h2>' + material.tr('No records yet', 'لا توجد سجلات بعد', esc) + '</h2>'
+                '<p>' + material.tr(
+                    'Absence of records does not mean verified or passed. Run the relevant checks to populate evidence here.',
+                    'عدم وجود سجلات لا يعني أن الفحص تم أو نجح. نفّذ الاختبارات المناسبة لتعبئة الأدلة هنا.',
+                    esc,
+                ) + '</p>'
+                f'<a class="btn-ghost pill" href="{home_pre}index.html">'
+                + material.tr('Back to overview', 'العودة إلى النظرة العامة', esc) + '</a>'
+                '</div>'
+            )
 
-        def select(key, label):
+        def select(key, label_en, label_ar):
             options = sorted({str(x.get(key, '')) for x in items if x.get(key)})
+            if not options:
+                return ''
             opts_html = ''.join(f'<option value="{esc(x)}">{esc(x)}</option>' for x in options)
-            return f'<select id="{key}" aria-label="{label}"><option value="">{label}</option>{opts_html}</select>'
+            return f'<select id="{key}" aria-label="{esc(label_en)}"><option value="" data-en="{esc(label_en)}" data-ar="{esc(label_ar)}">{esc(label_en)}</option>{opts_html}</select>'
+
+        statuses_present = sorted({str(x.get('status', '')) for x in items if x.get('status')})
+        quick_chips = ''
+        if len(statuses_present) > 1:
+            chip_btns = (
+                f'<button type="button" class="chip-btn active" data-quick-status="">'
+                + material.tr('All', 'الكل', esc) + '</button>'
+                + ''.join(
+                    f'<button type="button" class="chip-btn" data-quick-status="{esc(st)}">{esc(st)}</button>'
+                    for st in statuses_present[:6]
+                )
+            )
+            quick_chips = f'<div class="quick-chips">{chip_btns}</div>'
 
         html_out = (
+            '<div class="toolbar-wrap">'
             '<div class="tools">'
-            '<input id="search" type="search" aria-label="Search" placeholder="Search all details">'
-            + select('status', 'All statuses')
-            + select('module', 'All modules')
-            + select('severity', 'All severities')
-            + '<button id="expandAll">Expand</button>'
-            + '<button id="collapseAll">Collapse</button>'
-            + '<small id="visibleCount"></small></div>'
+            '<input id="search" type="search" aria-label="Search" '
+            'placeholder="Search records... (Press /)" '
+            'data-en-placeholder="Search records... (Press /)" '
+            'data-ar-placeholder="ابحث في السجلات... (اضغط /)">'
+            + select('status', 'All statuses', 'كل الحالات')
+            + select('module', 'All modules', 'كل الوحدات')
+            + select('severity', 'All severities', 'كل مستويات الخطورة')
+            + '<button type="button" class="btn-ghost" id="clearFilters">'
+            + material.tr('Clear', 'مسح', esc) + '</button>'
+            + '<button type="button" class="btn-ghost" id="expandAll">'
+            + material.tr('Expand all', 'توسيع الكل', esc) + '</button>'
+            + '<button type="button" class="btn-ghost" id="collapseAll">'
+            + material.tr('Collapse all', 'طي الكل', esc) + '</button>'
+            + f'<span id="visibleCount" class="visible-badge">{len(items)} / {len(items)}</span>'
+            + '</div>'
+            + quick_chips
+            + '</div>'
         )
         for idx, item in enumerate(items):
             ident = item.get('id', str(idx))
@@ -912,88 +955,64 @@ def render(run):
             html_out += (
                 f'<details data-record data-status="{esc(item.get("status", ""))}" '
                 f'data-module="{esc(item.get("module", ""))}" data-severity="{esc(item.get("severity", ""))}" '
-                f'id="{esc(ident)}"><summary><small class="muted">{esc(ident)}</small> · {esc(label)}'
+                f'id="{esc(ident)}">'
+                '<summary>'
+                '<span class="summary-main">'
+                f'<span class="summary-id">{esc(ident)}</span>'
+                f'<span class="summary-title">{esc(label)}</span>'
+                '</span>'
+                '<span class="summary-pills">'
                 + material.chip(item.get('severity'), esc)
                 + material.chip(item.get('status'), esc)
-                + '</summary>'
+                + '</span>'
+                '</summary>'
+                '<div class="record-body">'
                 + fields(item)
             )
             if kind == 'issues':
-                html_out += '<h3>Evidence</h3>' + ''.join(
-                    f'<p><a href="evidence.html#{esc(eid)}">{esc(eid)}</a></p>'
+                ev_links = ''.join(
+                    f'<a class="pill" href="evidence.html#{esc(eid)}">{esc(eid)}</a>'
                     for eid in item.get('evidenceIds', [])
                 )
-                html_out += '<div class="gallery">' + ''.join(
-                    f'<a href="../../{urllib.parse.quote(ev["path"], safe="/")}">'
+                if ev_links:
+                    html_out += '<h3>' + material.tr('Evidence', 'الأدلة', esc) + f'</h3><div class="summary-pills">{ev_links}</div>'
+                gallery_items = ''.join(
+                    f'<figure>'
                     f'<img loading="lazy" src="../../{urllib.parse.quote(ev["path"], safe="/")}" alt="{esc(ev.get("title"))}">'
-                    f'{esc(ev.get("title"))}</a>'
+                    f'<figcaption><span>{esc(ev.get("title"))}</span>'
+                    f'<a href="../../{urllib.parse.quote(ev["path"], safe="/")}">'
+                    + material.tr('Open', 'فتح', esc) + '</a></figcaption>'
+                    f'</figure>'
                     for ev in r['evidence']
                     if ev.get('id') in item.get('evidenceIds', [])
                     and safe_evidence(run, ev.get('path'))
                     and ev['path'].lower().endswith(('.png', '.jpg', '.jpeg', '.webp'))
-                ) + '</div>'
+                )
+                if gallery_items:
+                    html_out += f'<div class="gallery">{gallery_items}</div>'
                 html_out += (
-                    f'<h3>Copyable repair prompt</h3>'
+                    '<h3>' + material.tr('Copyable repair prompt', 'برومبت الإصلاح الجاهز للنسخ', esc) + '</h3>'
                     f'<textarea readonly id="prompt-{idx}">{esc(prompt_for(item))}</textarea>'
-                    f'<button data-copy="prompt-{idx}">Copy prompt</button>'
-                    '<p>For live Gemini analysis and retest, open the local control center using START-QA. '
-                    'When served locally, return to the control center tab.</p>'
+                    '<div class="prompt-actions">'
+                    f'<button type="button" data-copy="prompt-{idx}">'
+                    + material.tr('Copy prompt', 'نسخ البرومبت', esc) + '</button>'
+                    '<span class="muted">'
+                    + material.tr(
+                        'For live Gemini analysis and retest, open the local control center using START-QA.',
+                        'لتحليل Gemini الحي وإعادة الاختبار، افتح مركز التحكم المحلي عبر START-QA.',
+                        esc,
+                    ) + '</span></div>'
                 )
             if kind == 'evidence' and safe_evidence(run, item.get('path')):
                 url = '../../' + urllib.parse.quote(item['path'], safe='/')
-                html_out += f'<p><a href="{url}">Open original artifact</a></p>'
-                if item['path'].endswith(('.png', '.jpg', '.jpeg', '.webp')):
-                    html_out += f'<img loading="lazy" src="{url}" alt="{esc(label)}">'
-            html_out += '</details>'
+                html_out += (
+                    f'<p><a class="pill" href="{url}">'
+                    + material.tr('Open original artifact', 'فتح الملف الأصلي', esc) + '</a></p>'
+                )
+                if item['path'].lower().endswith(('.png', '.jpg', '.jpeg', '.webp')):
+                    html_out += f'<img class="evidence-img" loading="lazy" src="{url}" alt="{esc(label)}">'
+            html_out += '</div></details>'
         return html_out
-
-    def page(slug, title, body):
-        pre = '' if slug == 'index' else '../'
-        nav = material.nav(slug, PAGES, pre, esc)
-        path = out / 'index.html' if slug == 'index' else out / 'pages' / f'{slug}.html'
-        csp = (
-            "default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; "
-            "img-src 'self' file: data:; object-src 'none'; base-uri 'none'"
-        )
-        doc = (
-            f'<!doctype html><html lang="en"><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
-            f'<title>QAI · {esc(title)}</title>'
-            f'<link rel="stylesheet" href="{pre}assets/style.css">'
-            f'<nav><h2>QAI Universal · 0.5</h2>{nav}</nav>'
-            f'<main><div class="topbar"><header>{esc(p.get("name"))} / {esc(p.get("build"))}</header>'
-            f'<div class="tools"><button class="menu" id="menuToggle" aria-expanded="false">☰</button>'
-            f'<button id="langToggle">العربية / EN</button>'
-            f'<button id="themeToggle" aria-label="Change theme">◐</button></div></div>'
-            f'<h1>{material.tr(title, material.AR.get(slug, title), esc)}</h1>{body}'
-            f'<p class="muted">Scope-limited evidence report · {esc(r.get("createdAt", ""))}</p></main>'
-            f'<script src="{pre}assets/app.js"></script></html>'
-        )
-        path.write_text(doc, encoding='utf-8')
-
-    metrics = [
-        ('Planned applicable', len(r['tests']) - cnt['N/A']),
-        ('Executed', cnt['Pass'] + cnt['Fail']),
-        ('Passed', cnt['Pass']),
-        ('Failed', cnt['Fail']),
-        ('Blocked', cnt['Blocked']),
-        ('Not run', cnt['Not run']),
-        ('N/A', cnt['N/A']),
-        ('Findings', len(issues)),
-        ('Verified fixes', sum(i.get('status') == 'Fixed verified' for i in issues)),
-        ('Open / pending', sum(i.get('status') != 'Fixed verified' for i in issues)),
-    ]
-    overview = (
-        f'<section><h2>{gate}</h2><p>{esc(p.get("scope"))}</p>'
-        f'<p>{esc(" ".join(map(str, p.get("limitations") or [])))}</p></section>'
-        '<div class="cards">'
-        + ''.join(f'<div class="card"><div class="muted">{k}</div><div class="big">{v}</div></div>' for k, v in metrics)
-        + '</div><section><h2>Validation warnings</h2>'
-        + esc(warnings or 'No structural warnings; not proof of completeness.')
-        + '</section>'
-    )
-    page('index', 'Overview', overview + material.charts(r['tests'], issues, esc))
 
     approved = [a for a in r['requirements'] if a.get('authority') == 'Approved requirement']
     mapped = sum(any(a['id'] in t.get('requirementIds', []) and t.get('status') == 'Pass' for t in r['tests']) for a in approved)
@@ -1001,28 +1020,197 @@ def render(run):
 
     handoff_dir = run / 'handoffs'
     handoffs = [load(x) for x in sorted(handoff_dir.glob('HANDOFF-*.json')) if not x.is_symlink()] if handoff_dir.exists() else []
+    tools_list = tool_status()
+
+    open_issues = [x for x in issues if x.get('status') != 'Fixed verified']
+    fixed_issues = [x for x in issues if x.get('status') == 'Fixed verified']
+    roles_items = [x for x in r['inventory'] if x.get('type') == 'Role']
+    playwright_tests = [t for t in r['tests'] if t.get('layer') == 'UI']
+    api_tests = [t for t in r['tests'] if t.get('layer') == 'API']
+    db_tests = [t for t in r['tests'] if t.get('layer') == 'Database']
+    sec_tests = [t for t in r['tests'] if t.get('layer') == 'Security']
+    perf_tests = [t for t in r['tests'] if t.get('layer') == 'Performance']
+    int_tests = [t for t in r['tests'] if t.get('layer') == 'Integration']
+    reg_tests = [t for t in r['tests'] if len(t.get('attempts', [])) > 1]
+    a11y_tests = [t for t in r['tests'] if t.get('layer') == 'Accessibility']
+    mut_tests = [t for t in r['tests'] if t.get('layer') == 'Mutation']
+    openspec_issues = [i for i in issues if i.get('openspecChangeId')]
+
+    nav_counts = {
+        'architecture': len(r['inventory']),
+        'modules': len(r['inventory']),
+        'requirements': len(r['requirements']),
+        'business-rules': len(r['requirements']),
+        'roles': len(roles_items),
+        'test-cases': len(r['tests']),
+        'defects': len(issues),
+        'fixed-defects': len(fixed_issues),
+        'open-defects': len(open_issues),
+        'playwright': len(playwright_tests),
+        'api': len(api_tests),
+        'database': len(db_tests),
+        'security': len(sec_tests),
+        'performance': len(perf_tests),
+        'integration': len(int_tests),
+        'regression': len(reg_tests),
+        'evidence': len(r['evidence']),
+        'execution-logs': len(r['logs']),
+        'questions': len(r['questions']),
+        'recommendations': len(r['handoff']),
+        'agent-handoffs': len(handoffs),
+        'accessibility': len(a11y_tests),
+        'mutation': len(mut_tests),
+        'openspec': len(openspec_issues),
+        'tools': len(tools_list),
+    }
+    nav_fail_keys = set()
+    if cnt['Fail'] > 0:
+        nav_fail_keys.add('test-cases')
+    if open_issues:
+        nav_fail_keys.update({'defects', 'open-defects'})
+
+    def page(slug, title, body):
+        pre = '' if slug == 'index' else '../'
+        nav_html = material.nav(slug, PAGES, pre, esc, counts=nav_counts, fail_keys=nav_fail_keys)
+        path = out / 'index.html' if slug == 'index' else out / 'pages' / f'{slug}.html'
+        csp = (
+            "default-src 'self' file:; script-src 'self' file:; style-src 'self' file:; "
+            "font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'"
+        )
+        doc = (
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1">'
+            f'<meta http-equiv="Content-Security-Policy" content="{csp}">'
+            f'<title>QAI · {esc(title)}</title>'
+            f'<link rel="stylesheet" href="{pre}assets/style.css"></head>'
+            f'<body><div id="navBackdrop" class="nav-backdrop"></div>'
+            f'<nav aria-label="Dashboard navigation">{nav_html}</nav>'
+            f'<main>'
+            f'<div class="topbar">'
+            f'<div class="project-meta">'
+            f'<button type="button" class="menu btn-ghost" id="menuToggle" aria-expanded="false">☰</button>'
+            f'<span class="project-name">{esc(p.get("name"))}</span>'
+            f'<span class="build-chip">{esc(p.get("build"))}</span>'
+            f'<span>{material.tr_known(p.get("environment") or "", esc)}</span>'
+            f'</div>'
+            f'<div class="topbar-actions">'
+            f'<button type="button" class="btn-ghost" id="langToggle">العربية / EN</button>'
+            f'<button type="button" class="btn-ghost" id="themeToggle" aria-label="Change theme">Theme: Auto</button>'
+            f'</div></div>'
+            f'<h1>{material.tr(title, material.AR.get(slug, title), esc)}</h1>'
+            f'{body}'
+            f'<div class="footer-note">'
+            f'<span>{material.tr("Scope-limited offline evidence report", "تقرير أدلة محلي محدود النطاق", esc)}</span>'
+            f'<span>{esc(r.get("createdAt", ""))}</span>'
+            f'</div></main>'
+            f'<script src="{pre}assets/app.js"></script></body></html>'
+        )
+        path.write_text(doc, encoding='utf-8')
+
+    applicable = max(0, len(r['tests']) - cnt['N/A'])
+    executed = cnt['Pass'] + cnt['Fail']
+    pass_pct = (100 * cnt['Pass'] / applicable) if applicable else 0
+    fail_pct = (100 * cnt['Fail'] / applicable) if applicable else 0
+    blk_pct = (100 * cnt['Blocked'] / applicable) if applicable else 0
+    gate_cls = 'is-ready' if gate == 'READY FOR QA' else ('is-blocked' if cnt['Fail'] > 0 else '')
+    gate_ar = 'جاهز للمراجعة الهندسية' if gate == 'READY FOR QA' else 'غير جاهز بعد'
+
+    banner = (
+        f'<div class="gate-banner {gate_cls}">'
+        '<div>'
+        '<div class="gate-status-row">'
+        f'<span class="gate-pill">{material.tr(gate, gate_ar, esc)}</span>'
+        f'<span class="pill">{material.tr("Requirements mapped", "المتطلبات المغطاة", esc)}: {mapped}/{len(approved)}</span>'
+        '</div>'
+        f'<p>{material.tr_known(p.get("scope") or "", esc)}</p>'
+        + ''.join(f'<p>{material.tr_known(lim, esc)}</p>' for lim in (p.get("limitations") or []))
+        + '</div>'
+        '<div class="gate-meter">'
+        '<div class="gate-meter-head">'
+        f'<span>{material.tr("Pass coverage", "نسبة النجاح", esc)}</span>'
+        f'<strong>{round(pass_pct)}%</strong>'
+        '</div>'
+        '<svg class="meter-track" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="Execution progress bar">'
+        f'<rect class="meter-seg pass" x="0" y="0" width="{pass_pct:.2f}" height="10"/>'
+        f'<rect class="meter-seg fail" x="{pass_pct:.2f}" y="0" width="{fail_pct:.2f}" height="10"/>'
+        f'<rect class="meter-seg blocked" x="{pass_pct + fail_pct:.2f}" y="0" width="{blk_pct:.2f}" height="10"/>'
+        '</svg>'
+        '<div class="meter-legend">'
+        f'<span>{material.tr("Executed", "منفّذ", esc)}: {executed}/{applicable}</span>'
+        f'<span>{material.tr("Blocked", "محظور", esc)}: {cnt["Blocked"]}</span>'
+        f'<span>{material.tr("Not run", "غير منفّذ", esc)}: {cnt["Not run"]}</span>'
+        '</div>'
+        '</div></div>'
+    )
+
+    kpis = [
+        ('Planned applicable', 'مخطط للتنفيذ', applicable, 'pages/test-cases.html', 'tone-accent'),
+        ('Executed', 'تم تنفيذه', executed, 'pages/test-cases.html', 'tone-accent'),
+        ('Passed', 'ناجح', cnt['Pass'], 'pages/test-cases.html', 'tone-pass'),
+        ('Failed', 'فاشل', cnt['Fail'], 'pages/test-cases.html', 'tone-fail' if cnt['Fail'] else ''),
+        ('Blocked', 'محظور', cnt['Blocked'], 'pages/test-cases.html', 'tone-blocked' if cnt['Blocked'] else ''),
+        ('Not run', 'لم يُنفّذ', cnt['Not run'], 'pages/test-cases.html', ''),
+        ('Findings', 'إجمالي النتائج', len(issues), 'pages/defects.html', 'tone-blocked' if issues else ''),
+        ('Verified fixes', 'إصلاحات مؤكدة', len(fixed_issues), 'pages/fixed-defects.html', 'tone-pass' if fixed_issues else ''),
+        ('Open / pending', 'مفتوحة ومعلقة', len(open_issues), 'pages/open-defects.html', 'tone-fail' if open_issues else ''),
+        ('Evidence files', 'ملفات الأدلة', len(r['evidence']), 'pages/evidence.html', ''),
+    ]
+    kpi_html = '<div class="cards">' + ''.join(
+        f'<a class="card {tone}" href="{href}">'
+        f'<span class="kpi-label">{material.tr(en, ar, esc)}</span>'
+        f'<span class="big">{val}</span></a>'
+        for en, ar, val, href, tone in kpis
+    ) + '</div>'
+
+    if warnings:
+        warn_html = (
+            '<section class="warnings-panel"><h2>'
+            + material.tr(f'Validation warnings ({len(warnings)})', f'تحذيرات التحقق ({len(warnings)})', esc)
+            + '</h2><ul class="warning-list">'
+            + ''.join(f'<li>{esc(w)}</li>' for w in warnings)
+            + '</ul></section>'
+        )
+    else:
+        warn_html = (
+            '<section class="warnings-panel is-clean"><h2>'
+            + material.tr('Validation warnings', 'تحذيرات التحقق', esc)
+            + '</h2><p class="muted">'
+            + material.tr(
+                'No structural warnings; this does not prove full product completeness.',
+                'لا توجد تحذيرات بنيوية؛ هذا لا يثبت اكتمال تغطية المنتج بالكامل.',
+                esc,
+            ) + '</p></section>'
+        )
+
+    page('index', 'Overview', banner + kpi_html + material.charts(r['tests'], issues, esc) + warn_html)
 
     mapping = {
-        'project': fields(p),
+        'project': '<section>' + fields(p) + '</section>',
         'architecture': rows(r['inventory']),
         'modules': rows(r['inventory']),
         'requirements': rows(r['requirements']),
         'business-rules': rows(r['requirements']),
-        'roles': rows([x for x in r['inventory'] if x.get('type') == 'Role']),
+        'roles': rows(roles_items),
         'test-cases': rows(r['tests']),
         'defects': rows(issues, 'issues'),
-        'fixed-defects': rows([x for x in issues if x.get('status') == 'Fixed verified'], 'issues'),
-        'open-defects': rows([x for x in issues if x.get('status') != 'Fixed verified'], 'issues'),
-        'playwright': rows([t for t in r['tests'] if t.get('layer') == 'UI']),
-        'api': rows([t for t in r['tests'] if t.get('layer') == 'API']),
-        'database': rows([t for t in r['tests'] if t.get('layer') == 'Database']),
-        'security': rows([t for t in r['tests'] if t.get('layer') == 'Security']),
-        'performance': rows([t for t in r['tests'] if t.get('layer') == 'Performance']),
-        'integration': rows([t for t in r['tests'] if t.get('layer') == 'Integration']),
-        'regression': rows([t for t in r['tests'] if len(t.get('attempts', [])) > 1]),
+        'fixed-defects': rows(fixed_issues, 'issues'),
+        'open-defects': rows(open_issues, 'issues'),
+        'playwright': rows(playwright_tests),
+        'api': rows(api_tests),
+        'database': rows(db_tests),
+        'security': rows(sec_tests),
+        'performance': rows(perf_tests),
+        'integration': rows(int_tests),
+        'regression': rows(reg_tests),
         'coverage': (
-            f'<section>Approved requirements with a passing mapped case: {mapped}/{len(approved)}. '
-            f'This is not complete product coverage. Inventory complete: {esc(p.get("inventoryComplete"))}</section>'
+            f'<section><h2>{material.tr("Approved requirement coverage", "تغطية المتطلبات المعتمدة", esc)}</h2>'
+            f'<p>{material.tr("Approved requirements with a passing mapped case:", "المتطلبات المعتمدة التي لديها حالة ناجحة مرتبطة:", esc)} '
+            f'<strong>{mapped}/{len(approved)}</strong> · '
+            f'{material.tr("Inventory complete:", "اكتمال الحصر:", esc)} <strong>{esc(p.get("inventoryComplete"))}</strong></p>'
+            f'<svg class="meter-track" viewBox="0 0 100 10" preserveAspectRatio="none" role="img" aria-label="Approved requirement coverage">'
+            f'<rect class="meter-seg pass" x="0" y="0" width="{(100 * mapped / len(approved)) if approved else 0:.2f}" height="10"/>'
+            '</svg>'
+            '</section>'
             + rows(r['requirements'])
         ),
         'evidence': rows(r['evidence'], 'evidence'),
@@ -1031,13 +1219,19 @@ def render(run):
         'questions': rows(r['questions']),
         'recommendations': rows(r['handoff']),
         'release-readiness': (
-            f'<section>{gate}<p>{esc(warnings)}</p>'
-            '<p>Developer handoff only. Independent release decision remains separate.</p></section>'
+            f'<div class="gate-banner {gate_cls}"><div>'
+            f'<span class="gate-pill">{material.tr(gate, gate_ar, esc)}</span>'
+            f'<p>{material.tr("Developer handoff only. Independent release decision remains separate.", "تسليم للمطورين فقط؛ قرار إطلاق المنتج المستقل يظل منفصلًا.", esc)}</p>'
+            '</div></div>'
+            + warn_html
         ),
         'ai-settings': (
-            '<section>Offline report: no key or API calls stored here. Start the local control center '
-            'with START-QA.cmd or python qai.py serve RUN. There you can test the Gemini connection, '
-            'analyze a finding, copy prompts and rerun approved plan cases.</section>'
+            '<section><h2>' + material.tr('Local Control Center', 'مركز التحكم المحلي', esc) + '</h2>'
+            '<p>' + material.tr(
+                'Offline report: no API keys or external calls are stored here. Start the local control center with START-QA.cmd or python qai.py serve RUN to test Gemini connectivity, analyze findings with explicit consent, copy prompts, and rerun approved plan cases.',
+                'تقرير يعمل دون إنترنت: لا يتم حفظ أي مفاتيح API أو اتصالات خارجية هنا. شغّل مركز التحكم المحلي عبر START-QA.cmd أو python qai.py serve RUN لاختبار اتصال Gemini وتحليل الأخطاء بموافقة صريحة ونسخ البرومبتات وإعادة تشغيل حالات الخطة المعتمدة.',
+                esc,
+            ) + '</p></section>'
         ),
         'ai-analysis': rows([
             {
@@ -1051,18 +1245,18 @@ def render(run):
         ]),
         'prompt-center': rows(issues, 'issues'),
         'agent-handoffs': rows(handoffs),
-        'tools': rows(tool_status()),
-        'accessibility': rows([t for t in r['tests'] if t.get('layer') == 'Accessibility']),
-        'mutation': rows([t for t in r['tests'] if t.get('layer') == 'Mutation']),
-        'openspec': rows([i for i in issues if i.get('openspecChangeId')], 'issues'),
-        'resources': fields({
+        'tools': rows(tools_list),
+        'accessibility': rows(a11y_tests),
+        'mutation': rows(mut_tests),
+        'openspec': rows(openspec_issues, 'issues'),
+        'resources': '<section>' + fields({
             'profile': 'Deep Audit',
             'fullProjectReanalysisAfterEveryFix': True,
             'automaticGemini': 'Enabled after explicit reviewed consent',
             'captureVideoDefault': False,
             'geminiUsage': r.get('geminiBatch', {}),
             'note': 'Recorded usage only; not an invoice.',
-        }),
+        }) + '</section>',
     }
     for slug, title in PAGES:
         page(slug, title, mapping[slug])

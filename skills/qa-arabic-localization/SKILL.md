@@ -1,6 +1,6 @@
 ---
 name: qa-arabic-localization
-description: "Verify Arabic RTL layout, bidi handling, localization completeness and locale-sensitive data round trips."
+description: "Use when verifying Arabic RTL layout, bidi isolation, translation completeness, digits, currencies, dates and locale-sensitive data round trips."
 ---
 # qa-arabic-localization
 

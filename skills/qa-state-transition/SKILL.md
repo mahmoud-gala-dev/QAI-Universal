@@ -1,6 +1,6 @@
 ---
 name: qa-state-transition
-description: "Exercise allowed and forbidden workflow transitions, idempotency and terminal states."
+description: "Use when exercising allowed, forbidden, repeated and terminal workflow transitions across roles and entry points."
 ---
 # qa-state-transition
 

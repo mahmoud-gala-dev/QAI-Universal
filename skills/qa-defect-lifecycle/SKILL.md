@@ -1,6 +1,6 @@
 ---
 name: qa-defect-lifecycle
-description: "Documents defects, root causes, fixes, retest attempts and focused regression."
+description: "Use when logging defects, root causes, authorized fixes, retest attempts and focused regression links inside report.json."
 ---
 # qa-defect-lifecycle
 

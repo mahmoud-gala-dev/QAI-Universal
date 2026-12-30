@@ -1,6 +1,6 @@
 ---
 name: qa-architecture-guard
-description: "Protect existing code structure, interfaces, user work and baseline behavior during defect repair."
+description: "Use when reviewing planned defect fixes to protect existing code structure, public interfaces, user work and baseline behavior before editing source."
 ---
 # qa-architecture-guard
 

@@ -1,6 +1,6 @@
 ---
 name: qa-business-logic
-description: "Verify approved business invariants, calculations and boundary rules across entry points."
+description: "Use when verifying approved business invariants, formulas, rounding and boundary constraints across UI, API and import entry points."
 ---
 # qa-business-logic
 

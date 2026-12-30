@@ -1,0 +1,29 @@
+{
+  "_comment": "Merge-ready technical guardrail example. QAI never overwrites your active editor settings automatically.",
+  "claudeCode": {
+    "permissions": {
+      "deny": [
+        "Bash(git push --force:*)",
+        "Bash(git reset --hard:*)",
+        "Bash(rm -rf:*)",
+        "Read(.env)",
+        "Read(.env.*)",
+        "Read(**/*.pem)",
+        "Read(**/*.key)"
+      ],
+      "ask": [
+        "Bash(npm install:*)",
+        "Bash(pnpm install:*)",
+        "Bash(pip install:*)",
+        "Bash(git commit:*)",
+        "Bash(git push:*)",
+        "Bash(docker:*)"
+      ]
+    }
+  },
+  "recommendedWorkflow": [
+    "Keep command approval enabled in Claude Code, Cursor, Codex, and Antigravity.",
+    "Run QAI on a dedicated local branch with synthetic test data only.",
+    "Execute python .qa-intelligence/scripts/safety_guard.py --project . --run RUN before running plans."
+  ]
+}

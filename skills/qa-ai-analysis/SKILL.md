@@ -1,6 +1,6 @@
 ---
 name: qa-ai-analysis
-description: "Explain evidence and generate repair prompts using optional Gemini integration."
+description: "Use when explaining recorded QA findings or drafting repair prompts via optional, consent-gated Gemini analysis in the local control center."
 ---
 # qa-ai-analysis
 

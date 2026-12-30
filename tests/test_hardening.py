@@ -215,6 +215,28 @@ class HardeningTests(unittest.TestCase):
             self.assertIn('network error', str(exc.exception))
             self.assertNotIn('secret-key', str(exc.exception))
 
+    def test_safety_guard_blocks_unsafe_plan_and_passes_safe_plan(self):
+        import safety_guard
+        run = qai.new_run(self.root)
+        unsafe = run / 'plan.json'
+        qai.save(unsafe, {
+            'baseUrl': 'https://prod.example.com',
+            'captureTrace': True,
+            'cases': [{'id': 'TC-1', 'steps': [{'action': 'fill', 'selector': '#k', 'env': 'GEMINI_API_KEY'}, {'action': 'visible', 'selector': '#k'}]}],
+        })
+        res_bad = safety_guard.check_project(self.root, run)
+        self.assertEqual(res_bad['status'], 'BLOCKED')
+        self.assertGreaterEqual(len(res_bad['blockers']), 3)
+
+        qai.save(unsafe, {
+            'baseUrl': 'http://127.0.0.1:3000',
+            'captureTrace': False,
+            'cases': [{'id': 'TC-1', 'steps': [{'action': 'fill', 'selector': '#k', 'env': 'QAI_TEST_USER'}, {'action': 'visible', 'selector': '#k'}]}],
+        })
+        res_ok = safety_guard.check_project(self.root, run)
+        self.assertEqual(res_ok['status'], 'PASS')
+        self.assertEqual(res_ok['blockers'], [])
+
 
 if __name__ == '__main__':
     unittest.main()

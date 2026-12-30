@@ -1,6 +1,6 @@
 ---
 name: qa-html-dashboard
-description: "Generates offline multi-file HTML dashboard with inventory, requirements, tests, defects, fixes, evidence and handoff."
+description: "Use when generating or reviewing the offline multi-page HTML QA dashboard covering inventory, requirements, tests, defects, evidence and readiness."
 ---
 # qa-html-dashboard
 
