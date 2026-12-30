@@ -15,11 +15,14 @@ def api_case(base,c):
  if c.get('authEnv'):
   env=c['authEnv'];
   if not env.startswith('QAI_TEST_'):raise ValueError('Only QAI_TEST_ token variables permitted')
-  headers['Authorization']='Bearer '+os.environ[env]
+  token=os.environ[env]
+  headers['Authorization']='Bearer '+token
+ else:token=''
  opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect());req=urllib.request.Request(target,body,headers,method=method)
- try:r=opener.open(req,timeout=10)
- except urllib.error.HTTPError as e:r=e
- with r:status=r.code;raw=r.read(1_000_001)
+ with qai.secret_scope(token):
+  try:r=opener.open(req,timeout=10)
+  except urllib.error.HTTPError as e:r=e
+  with r:status=r.code;raw=r.read(1_000_001)
  if len(raw)>1_000_000:raise ValueError('API response too large')
  if status!=expected:return 'Fail',f'Expected status {expected}; observed {status}'
  if 'expectedJson' in c:
@@ -57,8 +60,11 @@ def execute(root,run,plan,only=None):
   if layer not in {'API','Database'}:raise ValueError('Unsupported data layer')
   if layer=='API' and (not qai.origin(base) or not qai.local_url(base)):raise ValueError('API target must be loopback')
   if layer=='API' and c.get('method','GET').upper() not in {'GET','HEAD'} and c.get('allowMutation') is not True:raise ValueError('Mutation requires explicit case approval')
-  try:status,actual=api_case(base,c) if layer=='API' else db_case(root,c)
-  except Exception as e:status,actual='Blocked',qai.clean(e)
+  auth_env=c.get('authEnv','')
+  auth_val=os.environ.get(auth_env,'') if auth_env.startswith('QAI_TEST_') else ''
+  with qai.secret_scope(auth_val):
+   try:status,actual=api_case(base,c) if layer=='API' else db_case(root,c)
+   except Exception as e:status,actual='Blocked',qai.clean(e)
   if t is None:t={'id':c['id'],'title':c.get('title',c['id']),'module':c.get('module',layer),'layer':layer,'required':True,'requirementIds':c.get('requirementIds',[]),'expected':'Declared data assertions','attempts':[],'planFingerprint':fingerprint};r['tests'].append(t)
   folder=run/'evidence'/c['id']/uuid.uuid4().hex;folder.mkdir(parents=True);p=folder/'execution.json';qai.save(p,{'case':c['id'],'date':qai.now(),'build':build,'status':status,'actual':actual});ev=[qai.add_evidence(r,run,p,c['id']+' data assertion','Execution')];t.update(status=status,actual=actual,evidenceIds=ev,reason=actual if status=='Blocked' else '');t['attempts'].append({'date':qai.now(),'build':build,'status':status,'actual':actual,'evidenceIds':ev})
   if status=='Fail':

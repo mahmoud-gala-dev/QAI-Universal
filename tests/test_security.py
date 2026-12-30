@@ -74,7 +74,8 @@ class Installer(Temp):
         def fake(cmd,*a,**k):
             if cmd[0]=='git':return real(cmd,*a,**k)
             calls.append(cmd);return subprocess.CompletedProcess(cmd,0)
-        with patch.object(install.subprocess,'run',fake),patch.object(sys,'argv',['install','--project',str(self.root)]),patch('builtins.print'):
+        qai_home=self.root/'qai-home'
+        with patch.dict('os.environ',{'QAI_HOME':str(qai_home)}),patch.object(install.subprocess,'run',fake),patch.object(sys,'argv',['install','--project',str(self.root)]),patch('builtins.print'):
             install.main()
         used=[Path(x) for c in calls for x in c if x.endswith(('requirements.txt','browser_check.py'))]
         self.assertTrue(all(p.is_relative_to(BASE/'kit') for p in used),used)
