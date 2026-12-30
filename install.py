@@ -65,8 +65,24 @@ def main() -> int:
         default=None,
         help='Comma-separated editor skill targets: all, claude, agents, agent, cursor (default: all)',
     )
+    ap.add_argument('--offline', action='store_true', help='Fail cleanly without network; require --wheelhouse or --no-deps')
+    ap.add_argument('--wheelhouse', default=None, type=Path, help='Local directory of pre-downloaded Python wheels for offline install')
+    ap.add_argument('--doctor', action='store_true', help='Run read-only environment preflight check and exit')
     ap.add_argument('--uninstall', action='store_true')
     args = ap.parse_args()
+
+    if args.doctor:
+        info = {
+            'version': '0.6.0-rc.1',
+            'python': sys.version.split()[0],
+            'os': os.name,
+            'git': shutil.which('git') or '',
+            'openspec': shutil.which('openspec') or '',
+            'node': shutil.which('node') or '',
+            'projectExists': args.project.exists(),
+        }
+        print(json.dumps(info, indent=2))
+        return 0
 
     root = args.project.resolve()
     root.mkdir(parents=True, exist_ok=True)
@@ -167,7 +183,12 @@ def main() -> int:
         trusted = []
 
     committed = bool(local_git(root, 'ls-files', '--', '.qa-intelligence/.venv'))
-    if not args.no_deps and committed:
+    if not args.no_deps and args.offline and not args.wheelhouse:
+        steps.append({
+            'name': 'Refused: --offline requires --wheelhouse PATH (or use --no-deps for file copy only)',
+            'exitCode': 1,
+        })
+    elif not args.no_deps and committed:
         steps.append({
             'name': 'Refused: .qa-intelligence/.venv is committed in the project; delete it and reinstall',
             'exitCode': 1,
@@ -184,9 +205,16 @@ def main() -> int:
         if py.exists() or step('Create isolated Python environment', [sys.executable, '-I', '-m', 'venv', venv]):
             record.parent.mkdir(parents=True, exist_ok=True)
             record.write_text(json.dumps(sorted({*trusted, str(venv)}), indent=1), encoding='utf-8')
-            if step('Install Playwright, Pillow and MCP', [py, '-I', '-m', 'pip', 'install', '-r', BASE / 'kit/requirements.txt']):
-                browsers = ['chromium', 'firefox', 'webkit'] if args.browsers == 'all' else ['chromium']
-                step('Install browser binaries', [py, '-I', '-m', 'playwright', 'install', *browsers])
+            pip_cmd = [py, '-I', '-m', 'pip', 'install']
+            if args.wheelhouse:
+                pip_cmd += ['--no-index', '--find-links', str(args.wheelhouse.resolve())]
+            pip_cmd += ['-r', BASE / 'kit/requirements.txt']
+            if step('Install Playwright, Pillow and MCP', pip_cmd):
+                if args.offline:
+                    steps.append({'name': 'Browser binary download skipped in --offline mode (use PLAYWRIGHT_BROWSERS_PATH)', 'exitCode': None})
+                else:
+                    browsers = ['chromium', 'firefox', 'webkit'] if args.browsers == 'all' else ['chromium']
+                    step('Install browser binaries', [py, '-I', '-m', 'playwright', 'install', *browsers])
         if py.exists():
             smoke_args = [py, '-I', BASE / 'kit/scripts/browser_check.py', *(['--all'] if args.browsers == 'all' else [])]
             step('Browser smoke check', smoke_args)
@@ -209,7 +237,7 @@ def main() -> int:
     marker.write_text(
         json.dumps(
             {
-                'version': '0.5.0',
+                'version': '0.6.0-rc.1',
                 'targets': targets,
                 'gitProtection': git_status,
                 'hashes': hashes,

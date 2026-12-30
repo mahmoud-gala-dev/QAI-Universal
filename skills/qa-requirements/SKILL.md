@@ -4,8 +4,19 @@ description: "Use when extracting approved requirements, acceptance criteria, bu
 ---
 # qa-requirements
 
-Read the shared project constitution at `.qa-intelligence/QA-CONSTITUTION.md` before execution. Respect repository instructions and host permissions.
+Read `.qa-intelligence/QA-CONSTITUTION.md` and `.qa-intelligence/references/REPORT-CONTRACT.md` before execution. Respect repository instructions and host permissions. **Never promote observed code behavior into an approved requirement.**
 
-Read authoritative PRD/SRS/addenda and existing OpenSpec if present. Build stable local requirement IDs with real source sections; record authority (Approved requirement, Observed implementation only, Needs clarification), module, expected outcome, required flag. Do not make observed code into approved behavior. Resolve only by documented authority; record conflicts as questions. Map every known requirement to cases, include missing docs as gaps. Preserve existing external IDs.
+## Procedure
+1. **Read authoritative sources first:** Inspect PRD/SRS/BRD documents, approved tickets, user stories, acceptance criteria, addenda, and approved OpenSpec specs. Preserve existing external IDs.
+2. **Classify authority rigorously:** For every entry in `report.json` `requirements[]`, assign:
+   - `Approved requirement` — backed by an authoritative document/spec
+   - `Observed implementation only` — inferred from code (never treated as approval)
+   - `Needs clarification` — missing, ambiguous, or conflicting policy
+3. **Reconcile catalogs & conflicts:** Delegate catalog ingestion to `qa-case-intelligence`. Record every source path/section and log conflicting policies in `questions[]` with both citations and required owner decision.
+4. **Map coverage honestly:** Ensure every `Approved requirement` with `required: true` links to applicable test cases or is explicitly flagged as a gap by `qa-requirement-gap`.
 
-Read user-supplied catalogs and external approved requirements where authorized. Use qa-case-intelligence; record every source and conflict. Existing cases and code never override approved requirements.
+## Checklist
+- [ ] Every requirement cites a real authoritative source (path + section/ID)
+- [ ] Observed implementation strictly separated from approved requirements
+- [ ] Conflicting or missing rules logged in `questions[]`
+- [ ] External IDs preserved and linked to `qa-case-intelligence` / `qa-test-design`

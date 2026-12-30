@@ -7,3 +7,5 @@ __pycache__/
 *.pem
 .qa-intelligence/runs/
 .qa-intelligence/.venv/
+.qai-validation-state.json
+debug.log

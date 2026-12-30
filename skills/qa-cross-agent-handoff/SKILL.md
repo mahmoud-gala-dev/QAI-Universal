@@ -4,10 +4,20 @@ description: "Use when transferring an active QA run across Claude Code, Cursor,
 ---
 # qa-cross-agent-handoff
 
-Read `.qa-intelligence/QA-CONSTITUTION.md` and `.qa-intelligence/references/REPORT-CONTRACT.md` before execution. Respect host permissions.
+Read `.qa-intelligence/QA-CONSTITUTION.md` and `.qa-intelligence/references/REPORT-CONTRACT.md` before execution. Respect host permissions. **One writer per run** — never assume simultaneous multi-agent write safety.
 
-Share actual run folder and report contract, IDs, build, pending tasks and authorization. Do not assume simultaneous write safety. One writer per run. Keep secrets and private session state out of handoff.
+## Procedure
+1. **Verify clean run state:** Confirm `report.json` is saved, dashboard/validation warnings are known, and zero secrets, tokens, or private session state exist in the run directory.
+2. **Generate an immutable handoff snapshot:**
+   ```sh
+   python .qa-intelligence/scripts/qai.py handoff RUN SOURCE TARGET --summary "TEXT" --next-step "TEXT"
+   ```
+   Supported identifiers: `claude`, `antigravity`, `codex`, `cursor`, `human`.
+3. **Include closed-loop context (when applicable):** Provide the `FIRST_AUDIT` manifest path and SHA-256 hash, QAI OpenSpec change IDs, active/archive paths, baseline build, authorized repair scope, current phase, linked `testIds`, evidence refs, and remaining tasks.
+4. **Receiver verification:** The receiving agent verifies the manifest hash and current `build` before acting. **A handoff snapshot never grants repair, deploy, or archive authority.**
 
-Use `qai.py handoff RUN claude cursor --summary TEXT --next-step TEXT` (substitute actual source and target). Give the receiving agent the saved run path, build and hash; handoff snapshots do not grant permissions.
-
-A closed-loop handoff includes first-run manifest path/hash, QAI change IDs, active/archive paths, baseline source/build, authorized repair scope, current phase, linked test IDs, evidence and remaining tasks. Receiver verifies manifest and current build before applying; handoff never grants repair or archive authority.
+## Checklist
+- [ ] Single-writer discipline confirmed before transfer
+- [ ] Immutable `HANDOFF-*.json` created with SHA-256 `reportHash`
+- [ ] Zero credentials, cookies, or raw tokens included
+- [ ] Authorization boundaries explicitly preserved across transfer

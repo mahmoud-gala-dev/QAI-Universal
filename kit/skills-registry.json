@@ -1,0 +1,2047 @@
+{
+  "schema_version": "1.0",
+  "package_version": "0.6.0-rc.1",
+  "skills_count": 46,
+  "skills": [
+    {
+      "id": "SKILL-001",
+      "name": "qa-accessibility",
+      "path": "skills/qa-accessibility/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when auditing web accessibility with automated axe/Lighthouse checks plus keyboard navigation, focus states, contrast and Arabic RTL checks.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "accessibility"
+      ],
+      "triggers": [
+        "Use when auditing web accessibility with automated axe/Lighthouse checks plus keyboard navigation, focus states, contrast and Arabic RTL checks."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-002",
+      "name": "qa-ai-analysis",
+      "path": "skills/qa-ai-analysis/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when explaining recorded QA findings or drafting repair prompts via optional, consent-gated Gemini analysis in the local control center.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "ai analysis"
+      ],
+      "triggers": [
+        "Use when explaining recorded QA findings or drafting repair prompts via optional, consent-gated Gemini analysis in the local control center."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-evidence-verifier",
+        "qa-root-cause"
+      ],
+      "optional_dependencies": [
+        "GEMINI_API_KEY"
+      ],
+      "script_integrations": [
+        "ai_batch.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/ai_batch.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-003",
+      "name": "qa-api-data",
+      "path": "skills/qa-api-data/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when testing backend HTTP/REST/GraphQL endpoints, database constraints, transactions, persistence round-trips, migrations on isolated DBs, or API-to-DB data consistency.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "api data"
+      ],
+      "triggers": [
+        "Use when testing backend HTTP/REST/GraphQL endpoints, database constraints, transactions, persistence round-trips, migrations on isolated DBs, or API-to-DB data consistency."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-performance",
+        "qa-roles-security"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py",
+        "templates/data-plan.json"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-004",
+      "name": "qa-arabic-localization",
+      "path": "skills/qa-arabic-localization/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when verifying Arabic RTL layout, bidi isolation, translation completeness, digits, currencies, dates and locale-sensitive data round trips.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "arabic localization"
+      ],
+      "triggers": [
+        "Use when verifying Arabic RTL layout, bidi isolation, translation completeness, digits, currencies, dates and locale-sensitive data round trips."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-005",
+      "name": "qa-architecture-guard",
+      "path": "skills/qa-architecture-guard/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when reviewing planned defect fixes to protect existing code structure, public interfaces, user work and baseline behavior before editing source.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "architecture guard"
+      ],
+      "triggers": [
+        "Use when reviewing planned defect fixes to protect existing code structure, public interfaces, user work and baseline behavior before editing source."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-openspec",
+        "qa-openspec-archive"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/OPENSPEC-CLOSED-LOOP.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "SECOND_AUDIT",
+        "FIX_AND_VERIFY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Critical",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 3
+    },
+    {
+      "id": "SKILL-006",
+      "name": "qa-bug-memory",
+      "path": "skills/qa-bug-memory/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when checking historical defects across prior QAI runs, running predictive regression review, or linking recurring bugs to permanent regression tests.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "bug memory"
+      ],
+      "triggers": [
+        "Use when checking historical defects across prior QAI runs, running predictive regression review, or linking recurring bugs to permanent regression tests."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-requirement-gap"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "predictive.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/predictive.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-007",
+      "name": "qa-business-logic",
+      "path": "skills/qa-business-logic/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when verifying approved business invariants, formulas, rounding and boundary constraints across UI, API and import entry points.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "business logic"
+      ],
+      "triggers": [
+        "Use when verifying approved business invariants, formulas, rounding and boundary constraints across UI, API and import entry points."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-008",
+      "name": "qa-case-intelligence",
+      "path": "skills/qa-case-intelligence/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when discovering authoritative test-case sources, importing CSV/TSV/JSON catalogs and deriving traceable executable scenarios without inventing requirements.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "case intelligence"
+      ],
+      "triggers": [
+        "Use when discovering authoritative test-case sources, importing CSV/TSV/JSON catalogs and deriving traceable executable scenarios without inventing requirements."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-requirement-gap"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "case_catalog.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/case_catalog.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 6
+    },
+    {
+      "id": "SKILL-009",
+      "name": "qa-change-impact",
+      "path": "skills/qa-change-impact/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when analyzing a Git diff, pull request, or authorized patch to identify affected modules, requirements, shared components, contracts, and required regression tests before retesting.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "change impact"
+      ],
+      "triggers": [
+        "Use when analyzing a Git diff, pull request, or authorized patch to identify affected modules, requirements, shared components, contracts, and required regression tests before retesting."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-architecture-guard",
+        "qa-cross-module",
+        "qa-regression"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "predictive.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/predictive.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 3
+    },
+    {
+      "id": "SKILL-010",
+      "name": "qa-concurrency",
+      "path": "skills/qa-concurrency/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when verifying overlapping updates, double-submit protection, race conditions, optimistic locking, inventory/balance contention, or idempotency under simultaneous requests.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "concurrency"
+      ],
+      "triggers": [
+        "Use when verifying overlapping updates, double-submit protection, race conditions, optimistic locking, inventory/balance contention, or idempotency under simultaneous requests."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-performance"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-011",
+      "name": "qa-coverage-evidence",
+      "path": "skills/qa-coverage-evidence/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when auditing requirement-to-test traceability, evidence integrity, untested modules and readiness warnings before generating the dashboard.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "coverage evidence"
+      ],
+      "triggers": [
+        "Use when auditing requirement-to-test traceability, evidence integrity, untested modules and readiness warnings before generating the dashboard."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-012",
+      "name": "qa-cross-agent-handoff",
+      "path": "skills/qa-cross-agent-handoff/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when transferring an active QA run across Claude Code, Cursor, Codex, Antigravity or a human reviewer without losing evidence.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "cross agent handoff"
+      ],
+      "triggers": [
+        "Use when transferring an active QA run across Claude Code, Cursor, Codex, Antigravity or a human reviewer without losing evidence."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-013",
+      "name": "qa-cross-module",
+      "path": "skills/qa-cross-module/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when tracing data propagation, summary totals, caches and side effects across dependent producer and consumer modules.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "cross module"
+      ],
+      "triggers": [
+        "Use when tracing data propagation, summary totals, caches and side effects across dependent producer and consumer modules."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-014",
+      "name": "qa-defect-lifecycle",
+      "path": "skills/qa-defect-lifecycle/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when logging defects, root causes, authorized fixes, retest attempts and focused regression links inside report.json.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "defect lifecycle"
+      ],
+      "triggers": [
+        "Use when logging defects, root causes, authorized fixes, retest attempts and focused regression links inside report.json."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-evidence-verifier",
+        "qa-openspec",
+        "qa-openspec-remediate"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "SECOND_AUDIT",
+        "FIX_AND_VERIFY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-015",
+      "name": "qa-developer-self-test",
+      "path": "skills/qa-developer-self-test/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when a developer requests a narrow pre-QA ticket check following Developer QA Agent v1.1 before handing off to independent QA.",
+      "routing_class": "entry_point",
+      "capabilities": [
+        "developer self test"
+      ],
+      "triggers": [
+        "Use when a developer requests a narrow pre-QA ticket check following Developer QA Agent v1.1 before handing off to independent QA."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "playwright"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/Developer-QA-Agent-v1.1.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-016",
+      "name": "qa-edge-cases",
+      "path": "skills/qa-edge-cases/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when designing negative, boundary, empty/null, Unicode/Arabic, duplicate, timezone, or extreme-input test cases for forms, APIs, workflows, or business rules.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "edge cases"
+      ],
+      "triggers": [
+        "Use when designing negative, boundary, empty/null, Unicode/Arabic, duplicate, timezone, or extreme-input test cases for forms, APIs, workflows, or business rules."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "case_catalog.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/case_catalog.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-017",
+      "name": "qa-engineering",
+      "path": "skills/qa-engineering/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when discovering and running project lint, typecheck, build, unit, integration and migration checks using repository conventions.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "engineering"
+      ],
+      "triggers": [
+        "Use when discovering and running project lint, typecheck, build, unit, integration and migration checks using repository conventions."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-018",
+      "name": "qa-evidence-verifier",
+      "path": "skills/qa-evidence-verifier/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when validating run integrity, checking SHA-256 evidence hashes, reviewing purported Fixed verified claims, or before closing an OpenSpec change or issuing a release-readiness summary.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "evidence verifier"
+      ],
+      "triggers": [
+        "Use when validating run integrity, checking SHA-256 evidence hashes, reviewing purported Fixed verified claims, or before closing an OpenSpec change or issuing a release-readiness summary."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-false-positive-review",
+        "qa-release-gate"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Critical",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 7
+    },
+    {
+      "id": "SKILL-019",
+      "name": "qa-false-positive-review",
+      "path": "skills/qa-false-positive-review/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when a test fails or a scanner reports a candidate finding and before confirming it as a real Defect or creating an OpenSpec repair proposal.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "false positive review"
+      ],
+      "triggers": [
+        "Use when a test fails or a scanner reports a candidate finding and before confirming it as a real Defect or creating an OpenSpec repair proposal."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-evidence-verifier",
+        "qa-openspec",
+        "qa-openspec-audit",
+        "qa-root-cause"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 4
+    },
+    {
+      "id": "SKILL-020",
+      "name": "qa-html-dashboard",
+      "path": "skills/qa-html-dashboard/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when generating or reviewing the offline multi-page HTML QA dashboard covering inventory, requirements, tests, defects, evidence and readiness.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "html dashboard"
+      ],
+      "triggers": [
+        "Use when generating or reviewing the offline multi-page HTML QA dashboard covering inventory, requirements, tests, defects, evidence and readiness."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-021",
+      "name": "qa-independent-exploration",
+      "path": "skills/qa-independent-exploration/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when performing unscripted exploratory QA from senior tester, BA and end-user perspectives to uncover edge cases and hidden workflow risks.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "independent exploration"
+      ],
+      "triggers": [
+        "Use when performing unscripted exploratory QA from senior tester, BA and end-user perspectives to uncover edge cases and hidden workflow risks."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-false-positive-review"
+      ],
+      "optional_dependencies": [
+        "playwright"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-022",
+      "name": "qa-nonfunctional",
+      "path": "skills/qa-nonfunctional/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when doing a high-level non-functional triage across accessibility, responsive layout, RTL, compatibility, performance, and resilience before delegating deep checks.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "nonfunctional"
+      ],
+      "triggers": [
+        "Use when doing a high-level non-functional triage across accessibility, responsive layout, RTL, compatibility, performance, and resilience before delegating deep checks."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-accessibility",
+        "qa-arabic-localization",
+        "qa-performance",
+        "qa-roles-security",
+        "qa-visual-regression"
+      ],
+      "optional_dependencies": [
+        "k6"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-023",
+      "name": "qa-openspec",
+      "path": "skills/qa-openspec/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when mapping approved requirements to tests and creating validated OpenSpec defect proposals for the two-pass QA lifecycle.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "openspec"
+      ],
+      "triggers": [
+        "Use when mapping approved requirements to tests and creating validated OpenSpec defect proposals for the two-pass QA lifecycle."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-openspec-archive"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/OPENSPEC-CLOSED-LOOP.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 7
+    },
+    {
+      "id": "SKILL-024",
+      "name": "qa-openspec-archive",
+      "path": "skills/qa-openspec-archive/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when archiving explicitly authorized OpenSpec changes after final-build fixes, passing regressions and native OpenSpec validation.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "openspec archive"
+      ],
+      "triggers": [
+        "Use when archiving explicitly authorized OpenSpec changes after final-build fixes, passing regressions and native OpenSpec validation."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-evidence-verifier",
+        "qa-openspec",
+        "qa-resource-optimizer"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/OPENSPEC-CLOSED-LOOP.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "SECOND_AUDIT",
+        "FIX_AND_VERIFY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Critical",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 4
+    },
+    {
+      "id": "SKILL-025",
+      "name": "qa-openspec-audit",
+      "path": "skills/qa-openspec-audit/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when running First Audit (AUDIT_ONLY) to discover and reproduce defects, save evidence and propose OpenSpec changes without editing app source.",
+      "routing_class": "entry_point",
+      "capabilities": [
+        "openspec audit"
+      ],
+      "triggers": [
+        "Use when running First Audit (AUDIT_ONLY) to discover and reproduce defects, save evidence and propose OpenSpec changes without editing app source."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-case-intelligence",
+        "qa-openspec",
+        "qa-orchestrator",
+        "qa-resource-optimizer"
+      ],
+      "optional_dependencies": [
+        "GEMINI_API_KEY",
+        "openspec-cli",
+        "playwright"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/OPENSPEC-CLOSED-LOOP.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "FIRST_AUDIT",
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-026",
+      "name": "qa-openspec-remediate",
+      "path": "skills/qa-openspec-remediate/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when explicitly authorized to execute SECOND_AUDIT (FIX_AND_VERIFY), apply approved OpenSpec defect changes, retest affected behavior and regressions, and gate archive.",
+      "routing_class": "entry_point",
+      "capabilities": [
+        "openspec remediate"
+      ],
+      "triggers": [
+        "Use when explicitly authorized to execute SECOND_AUDIT (FIX_AND_VERIFY), apply approved OpenSpec defect changes, retest affected behavior and regressions, and gate archive."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-architecture-guard",
+        "qa-case-intelligence",
+        "qa-change-impact",
+        "qa-evidence-verifier",
+        "qa-openspec",
+        "qa-openspec-archive",
+        "qa-resource-optimizer"
+      ],
+      "optional_dependencies": [
+        "GEMINI_API_KEY",
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/OPENSPEC-CLOSED-LOOP.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "SECOND_AUDIT",
+        "FIX_AND_VERIFY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Critical",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-027",
+      "name": "qa-orchestrator",
+      "path": "skills/qa-orchestrator/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when coordinating a full or scoped software QA audit, running the two-pass OpenSpec FIRST_AUDIT or SECOND_AUDIT workflow, or producing a complete multi-page QAI evidence dashboard.",
+      "routing_class": "entry_point",
+      "capabilities": [
+        "orchestrator"
+      ],
+      "triggers": [
+        "Use when coordinating a full or scoped software QA audit, running the two-pass OpenSpec FIRST_AUDIT or SECOND_AUDIT workflow, or producing a complete multi-page QAI evidence dashboard."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-accessibility",
+        "qa-ai-analysis",
+        "qa-api-data",
+        "qa-arabic-localization",
+        "qa-architecture-guard",
+        "qa-bug-memory",
+        "qa-business-logic",
+        "qa-case-intelligence",
+        "qa-change-impact",
+        "qa-concurrency",
+        "qa-coverage-evidence",
+        "qa-cross-agent-handoff",
+        "qa-cross-module",
+        "qa-defect-lifecycle",
+        "qa-developer-self-test",
+        "qa-edge-cases",
+        "qa-engineering",
+        "qa-evidence-verifier",
+        "qa-false-positive-review",
+        "qa-html-dashboard",
+        "qa-independent-exploration",
+        "qa-nonfunctional",
+        "qa-openspec",
+        "qa-openspec-archive",
+        "qa-openspec-audit",
+        "qa-openspec-remediate",
+        "qa-performance",
+        "qa-playwright",
+        "qa-project-discovery",
+        "qa-prompt-generator",
+        "qa-regression",
+        "qa-release-gate",
+        "qa-requirement-gap",
+        "qa-requirements",
+        "qa-resource-optimizer",
+        "qa-roles-security",
+        "qa-root-cause",
+        "qa-state-transition",
+        "qa-test-design",
+        "qa-test-mutation",
+        "qa-test-quality",
+        "qa-tester-simulator",
+        "qa-tool-manager",
+        "qa-visual-annotation",
+        "qa-visual-regression"
+      ],
+      "optional_dependencies": [
+        "GEMINI_API_KEY",
+        "openspec-cli",
+        "playwright"
+      ],
+      "script_integrations": [
+        "case_catalog.py",
+        "predictive.py",
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/OPENSPEC-CLOSED-LOOP.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/case_catalog.py",
+        "scripts/predictive.py",
+        "scripts/qai.py",
+        "skills-registry.json"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY",
+        "FIRST_AUDIT",
+        "SECOND_AUDIT",
+        "FIX_AND_VERIFY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-028",
+      "name": "qa-performance",
+      "path": "skills/qa-performance/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when measuring scoped performance and responsiveness in an isolated test environment against documented thresholds or baselines.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "performance"
+      ],
+      "triggers": [
+        "Use when measuring scoped performance and responsiveness in an isolated test environment against documented thresholds or baselines."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "k6"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 4
+    },
+    {
+      "id": "SKILL-029",
+      "name": "qa-playwright",
+      "path": "skills/qa-playwright/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when writing or executing real local/staging browser E2E tests with Playwright, validating UI persistence, multi-role contexts, RTL layouts and sanitized evidence.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "playwright"
+      ],
+      "triggers": [
+        "Use when writing or executing real local/staging browser E2E tests with Playwright, validating UI persistence, multi-role contexts, RTL layouts and sanitized evidence."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-visual-annotation"
+      ],
+      "optional_dependencies": [
+        "playwright"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/PLAYWRIGHT.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-030",
+      "name": "qa-project-discovery",
+      "path": "skills/qa-project-discovery/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when starting a QA audit to map repository structure, stack, modules, routes, APIs, roles, data entities, integrations, dependencies, and test environment.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "project discovery"
+      ],
+      "triggers": [
+        "Use when starting a QA audit to map repository structure, stack, modules, routes, APIs, roles, data entities, integrations, dependencies, and test environment."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-case-intelligence",
+        "qa-requirement-gap"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-031",
+      "name": "qa-prompt-generator",
+      "path": "skills/qa-prompt-generator/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when turning a verified QA finding into a safe, copyable, single-issue repair prompt for a coding agent or preparing reviewed outbound context for Gemini analysis.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "prompt generator"
+      ],
+      "triggers": [
+        "Use when turning a verified QA finding into a safe, copyable, single-issue repair prompt for a coding agent or preparing reviewed outbound context for Gemini analysis."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "GEMINI_API_KEY"
+      ],
+      "script_integrations": [
+        "ai_batch.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/ai_batch.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-032",
+      "name": "qa-regression",
+      "path": "skills/qa-regression/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when retesting fixed defects on a new build, running impacted or full regression suites after code changes, or deciding whether a changed build broke existing behavior.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "regression"
+      ],
+      "triggers": [
+        "Use when retesting fixed defects on a new build, running impacted or full regression suites after code changes, or deciding whether a changed build broke existing behavior."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-change-impact",
+        "qa-evidence-verifier"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "predictive.py",
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/predictive.py",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-033",
+      "name": "qa-release-gate",
+      "path": "skills/qa-release-gate/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when evaluating final scoped handoff readiness, validating closure gates, reconciling regression-review.json and withholding premature approval.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "release gate"
+      ],
+      "triggers": [
+        "Use when evaluating final scoped handoff readiness, validating closure gates, reconciling regression-review.json and withholding premature approval."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "predictive.py",
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/predictive.py",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Critical",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-034",
+      "name": "qa-requirement-gap",
+      "path": "skills/qa-requirement-gap/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when reconciling approved requirements, test catalog mappings, stale executions and conflicting specs via regression-review.json.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "requirement gap"
+      ],
+      "triggers": [
+        "Use when reconciling approved requirements, test catalog mappings, stale executions and conflicting specs via regression-review.json."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [
+        "predictive.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/predictive.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 5
+    },
+    {
+      "id": "SKILL-035",
+      "name": "qa-requirements",
+      "path": "skills/qa-requirements/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when extracting approved requirements, acceptance criteria, business rules, OpenSpec mappings and unresolved policy decisions.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "requirements"
+      ],
+      "triggers": [
+        "Use when extracting approved requirements, acceptance criteria, business rules, OpenSpec mappings and unresolved policy decisions."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-case-intelligence",
+        "qa-requirement-gap",
+        "qa-test-design"
+      ],
+      "optional_dependencies": [
+        "openspec-cli"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-036",
+      "name": "qa-resource-optimizer",
+      "path": "skills/qa-resource-optimizer/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when planning deep-audit reanalysis scope, caching unchanged source analysis, keeping video off by default and budgeting Gemini batch calls.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "resource optimizer"
+      ],
+      "triggers": [
+        "Use when planning deep-audit reanalysis scope, caching unchanged source analysis, keeping video off by default and budgeting Gemini batch calls."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "GEMINI_API_KEY"
+      ],
+      "script_integrations": [
+        "ai_batch.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/ai_batch.py",
+        "templates/resource-policy.json"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 4
+    },
+    {
+      "id": "SKILL-037",
+      "name": "qa-roles-security",
+      "path": "skills/qa-roles-security/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when auditing authentication, authorization, RBAC, tenant or object ownership isolation, session expiry, or sensitive-data exposure in a non-production test environment.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "roles security"
+      ],
+      "triggers": [
+        "Use when auditing authentication, authorization, RBAC, tenant or object ownership isolation, session expiry, or sensitive-data exposure in a non-production test environment."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-api-data"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Critical",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 3
+    },
+    {
+      "id": "SKILL-038",
+      "name": "qa-root-cause",
+      "path": "skills/qa-root-cause/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when investigating why a confirmed test failure occurred, tracing the first wrong value across UI/API/DB layers, or separating environment issues from product defects.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "root cause"
+      ],
+      "triggers": [
+        "Use when investigating why a confirmed test failure occurred, tracing the first wrong value across UI/API/DB layers, or separating environment issues from product defects."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-false-positive-review"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 3
+    },
+    {
+      "id": "SKILL-039",
+      "name": "qa-state-transition",
+      "path": "skills/qa-state-transition/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when exercising allowed, forbidden, repeated and terminal workflow transitions across roles and entry points.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "state transition"
+      ],
+      "triggers": [
+        "Use when exercising allowed, forbidden, repeated and terminal workflow transitions across roles and entry points."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-040",
+      "name": "qa-test-design",
+      "path": "skills/qa-test-design/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when designing traceable positive, negative, boundary, state, decision, integration and regression test cases from approved requirements.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "test design"
+      ],
+      "triggers": [
+        "Use when designing traceable positive, negative, boundary, state, decision, integration and regression test cases from approved requirements."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-case-intelligence",
+        "qa-requirements"
+      ],
+      "optional_dependencies": [],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-041",
+      "name": "qa-test-mutation",
+      "path": "skills/qa-test-mutation/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when evaluating whether an existing test suite catches real logic bugs by injecting controlled mutants into an isolated disposable copy of source code.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "test mutation"
+      ],
+      "triggers": [
+        "Use when evaluating whether an existing test suite catches real logic bugs by injecting controlled mutants into an isolated disposable copy of source code."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-test-quality"
+      ],
+      "optional_dependencies": [
+        "stryker"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-042",
+      "name": "qa-test-quality",
+      "path": "skills/qa-test-quality/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when reviewing existing unit, integration, or E2E tests for weak assertions, mocks that hide bugs, flakiness, skipped tests, or false confidence despite high code coverage.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "test quality"
+      ],
+      "triggers": [
+        "Use when reviewing existing unit, integration, or E2E tests for weak assertions, mocks that hide bugs, flakiness, skipped tests, or false confidence despite high code coverage."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [
+        "qa-test-mutation"
+      ],
+      "optional_dependencies": [
+        "stryker"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-043",
+      "name": "qa-tester-simulator",
+      "path": "skills/qa-tester-simulator/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when brainstorming risk-based test scenarios from multiple tester and user personas, uncovering interrupted/recovery journeys, or expanding coverage beyond happy paths.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "tester simulator"
+      ],
+      "triggers": [
+        "Use when brainstorming risk-based test scenarios from multiple tester and user personas, uncovering interrupted/recovery journeys, or expanding coverage beyond happy paths."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [],
+      "script_integrations": [
+        "case_catalog.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/case_catalog.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-044",
+      "name": "qa-tool-manager",
+      "path": "skills/qa-tool-manager/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when checking installed QA tools, diagnosing missing browsers or runners, importing external tool configs, or before installing any optional testing package.",
+      "routing_class": "entry_point",
+      "capabilities": [
+        "tool manager"
+      ],
+      "triggers": [
+        "Use when checking installed QA tools, diagnosing missing browsers or runners, importing external tool configs, or before installing any optional testing package."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "k6",
+        "playwright"
+      ],
+      "script_integrations": [
+        "bootstrap_tools.py",
+        "browser_check.py",
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/bootstrap_tools.py",
+        "scripts/browser_check.py",
+        "scripts/qai.py",
+        "templates/tools.json"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 1
+    },
+    {
+      "id": "SKILL-045",
+      "name": "qa-visual-annotation",
+      "path": "skills/qa-visual-annotation/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when capturing and annotating failed browser assertion screenshots while preserving unaltered originals and masking sensitive fields.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "visual annotation"
+      ],
+      "triggers": [
+        "Use when capturing and annotating failed browser assertion screenshots while preserving unaltered originals and masking sensitive fields."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "playwright"
+      ],
+      "script_integrations": [
+        "qai.py"
+      ],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md",
+        "scripts/qai.py"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "Medium",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    },
+    {
+      "id": "SKILL-046",
+      "name": "qa-visual-regression",
+      "path": "skills/qa-visual-regression/SKILL.md",
+      "version": "0.6.0-rc.1",
+      "description": "Use when capturing deterministic screenshots with synthetic data and comparing them against reviewed, approved visual baselines.",
+      "routing_class": "orchestrated_specialist",
+      "capabilities": [
+        "visual regression"
+      ],
+      "triggers": [
+        "Use when capturing deterministic screenshots with synthetic data and comparing them against reviewed, approved visual baselines."
+      ],
+      "input_contract": "Project root, QA-CONSTITUTION.md, REPORT-CONTRACT.md, and run report.json when applicable",
+      "output_contract": "Structured report.json updates, sanitized evidence references, and concise Markdown/table verdict",
+      "dependencies": [],
+      "optional_dependencies": [
+        "playwright"
+      ],
+      "script_integrations": [],
+      "qai_refs": [
+        "QA-CONSTITUTION.md",
+        "references/REPORT-CONTRACT.md"
+      ],
+      "execution_modes": [
+        "AUDIT_ONLY"
+      ],
+      "supported_languages": [
+        "en",
+        "ar"
+      ],
+      "risk_class": "High",
+      "compatible_hosts": [
+        "claude-code",
+        "cursor",
+        "codex",
+        "antigravity"
+      ],
+      "in_degree": 2
+    }
+  ]
+}

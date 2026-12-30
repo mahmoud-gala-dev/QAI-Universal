@@ -4,9 +4,24 @@ description: "Use when archiving explicitly authorized OpenSpec changes after fi
 ---
 # qa-openspec-archive
 
-Read project instructions, `.qa-intelligence/QA-CONSTITUTION.md`, `.qa-intelligence/references/OPENSPEC-CLOSED-LOOP.md` and `.qa-intelligence/references/REPORT-CONTRACT.md`. Respect host permissions. All commands run in the target project, not the QAI source repository.
+Read project instructions, `.qa-intelligence/QA-CONSTITUTION.md`, `.qa-intelligence/references/OPENSPEC-CLOSED-LOOP.md`, and `.qa-intelligence/references/REPORT-CONTRACT.md`. Respect host permissions. Run all commands in the target project root, never inside the QAI source repository.
 
-This skill runs only in authorized SECOND_AUDIT. For each change, read the shared contract and active artifacts; verify all IDs belong to the first-audit manifest. Check every linked defect has Fixed verified through QAI evidence review; every initial failing case passed on the current final application build with unchanged expectation and actual evidence, all required regression and engineering checks pass, no new impacted regression, architecture guard passes, tasks complete, no unresolved business decision, and native OpenSpec strict validation succeeds. Confirm final-build identity immediately before archive; stale or missing results block archive. Inspect approved spec deltas and preview their effect: do not modify approved behavior to fit a bug. No --no-validate, --force, --skip-specs or direct directory moves to evade normal spec synchronization. Do not mark pending tasks complete just to satisfy CLI.
-Discover installed OpenSpec version and help; use existing native archive workflow, typically `openspec archive <change-id> --yes` after explicit authority and passing gates. If unavailable, unsupported, conflicting, or archive fails, keep active/pending and report exact blocker; never fabricate archive. Verify exit status, active folder absence, actual archive path under configured archive root, intact proposal/design/tasks/deltas and verification record, and resulting approved spec consistency. Reconcile archived list with manifest; do not archive another agent's change. Record real archive path, timestamp, tool version, command, exit code and evidence. Re-run applicable native validation after archive and review resulting spec diff. Distinguish Fixed verified / archive blocked from Archived. Preserve first report and new evidence. Report open, verified but unarchived, and archived independently.
+## Authorization & Closure Gates (`SECOND_AUDIT` Only)
+Archive **only** explicitly authorized change IDs belonging to the `FIRST_AUDIT` manifest when **every** gate passes:
+1. Every linked defect has `Fixed verified` status via `qa-evidence-verifier` review.
+2. Every initial failing case passed on the current **final application build** with unchanged expectations and valid evidence.
+3. Latest full-project reanalysis record per applied repair and final-build full applicable regression evidence exist per `qa-resource-optimizer` (focused test alone is insufficient).
+4. `architecture guard passes`, tasks are legitimately complete, zero unresolved business decisions remain, and native OpenSpec **strict validation** succeeds.
 
-Require latest full-project reanalysis record per applied repair and final-build full applicable regression evidence per qa-resource-optimizer. Missing module review, required unexecuted tests or new regression block closure. Focused test alone is not sufficient.
+## Procedure
+1. **Confirm identity immediately before archive:** Verify current `build` matches all final-build test evidence; stale or missing results block archive.
+2. **Preview spec deltas:** Ensure approved behavior was not altered to fit a bug. Never pass `--no-validate`, `--force`, `--skip-specs`, or move directories manually to evade spec synchronization.
+3. **Execute native archive:** Discover installed CLI version/help (resolve via `shutil.which("openspec")` on Windows) and run `openspec archive <change-id> --yes`. If unavailable, unsupported, or failing, keep active/pending and report the exact blocker — **never fabricate archive**.
+4. **Verify post-archive state:** Check exit status, absence of active folder, actual archive path, intact artifacts/deltas, and re-run native validation + spec diff check. Distinguish `Fixed verified / archive blocked` from `Archived`.
+
+## Checklist
+- [ ] All linked defects `Fixed verified` on the final application build
+- [ ] Full-project reanalysis & regression passed; architecture guard passes
+- [ ] Strict validation and native archive executed without bypass flags
+- [ ] Archive path, timestamp, CLI version, command, and exit code recorded
+- [ ] Never fabricate archive; report open, verified-unarchived, and archived separately

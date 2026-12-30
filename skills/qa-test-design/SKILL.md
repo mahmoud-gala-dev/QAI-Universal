@@ -4,9 +4,16 @@ description: "Use when designing traceable positive, negative, boundary, state, 
 ---
 # qa-test-design
 
-Read the shared project constitution at `.qa-intelligence/QA-CONSTITUTION.md` before execution. Respect repository instructions and host permissions.
+Read `.qa-intelligence/QA-CONSTITUTION.md` and `.qa-intelligence/references/REPORT-CONTRACT.md` before execution. Respect repository instructions and host permissions. **Never invent assertions or equate raw case count with full coverage.**
 
-For every in-scope function derive test cases from requirements and risks. Cover happy/negative, mandatory/invalid fields, boundaries, duplicates, state, persistence, roles/ownership, multi-branch isolation, pagination, concurrency and downstream effects as applicable. Record preconditions, steps, expected, layer, risk, required flag and requirement IDs. Avoid duplicates and unbounded permutations; use equivalence classes/decision tables. Initial status Not run; N/A with reason only. Execute by appropriate specialist; update actual and attempts, not expectation. Do not claim exhaustive coverage from case counts.
+## Procedure
+1. **Start with case intelligence:** Invoke `qa-case-intelligence` and `qa-requirements` before drafting new cases. Keep human-authored catalog definitions separate from execution reports and preserve external IDs.
+2. **Derive risk-based scenarios:** For every in-scope requirement cover applicable partitions: happy path, negative/invalid input, mandatory fields, boundary values (`min-1`/`min`/`max`/`max+1`), duplicates/idempotency, state transitions, persistence, role/tenant isolation, pagination/sorting/filtering, concurrency, Arabic/RTL, and downstream effects. Use equivalence classes and decision tables to avoid redundant permutations.
+3. **Record complete case metadata:** Assign stable `id`, `module`, `title`, `requirementIds`, `role`, `layer`, `risk`, `required`, `preconditions`, `steps`, `expected`, and initial `status: "Not run"` (or `"N/A"` with explicit `reason`).
+4. **Keep expectations immutable:** During execution, update `actual`, `status`, `attempts`, and `evidenceIds` — never rewrite `expected` to hide a bug.
 
-## Case intelligence (v0.4)
-Invoke qa-case-intelligence before test design. Import definitions separately from result reports; preserve source and external IDs. Link approved expectations and executable scenarios. Missing/conflicting authority remains explicit. No invented assertions or imported historical passes.
+## Checklist
+- [ ] `qa-case-intelligence` reviewed before creating new cases
+- [ ] Every approved requirement mapped to risk-weighted cases or explicit gap
+- [ ] Equivalence classes & boundaries used (no bloated duplicate permutations)
+- [ ] Initial status set to `Not run` with clear `expected` outcome

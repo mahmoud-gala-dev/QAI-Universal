@@ -8,7 +8,7 @@ The skills are instructions, not a sandbox: your agent keeps whatever permission
 - The installer refuses a `.qa-intelligence/.venv` it did not create on this computer (`--reuse-venv` overrides).
 - Review the installed skills and MCP snippets before enabling them.
 
-**0.5.0 · predictive regression review and bilingual catalogs**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. Read `docs/VALIDATION.md` for what was actually tested and what remains.
+**0.6.0-rc.1 · unified skill registry, self-validation CLI & offline install options**. A project-scoped universal Agent Skills package, Python execution engine, optional MCP adapter and offline multi-page evidence dashboard. Designed for Claude Code, Antigravity, Codex and Cursor. This is not a certified full-product QA suite. See [CHANGELOG.md](CHANGELOG.md) for release history and `docs/VALIDATION.md` for historical test results.
 
 ## Install from Git / تثبيت
 Prerequisites: Git, Python 3.11+ (3.12 recommended), permission to install dependencies and download Chromium. On Linux you may also need browser system libraries (`python -m playwright install-deps chromium` only with approval). No globally installed Node tools are required by the core; existing project Playwright CLI/Test and advanced tools remain available to the agent if installed.
