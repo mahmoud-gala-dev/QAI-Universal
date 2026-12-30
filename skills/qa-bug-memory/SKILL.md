@@ -1,12 +1,25 @@
 ---
 name: qa-bug-memory
-description: "Preserve issue history across runs and handoffs."
+description: "Use when checking historical defects across prior QAI runs, running predictive regression review, or linking recurring bugs to permanent regression tests."
 ---
 # qa-bug-memory
 
-Read `.qa-intelligence/QA-CONSTITUTION.md` and `.qa-intelligence/references/REPORT-CONTRACT.md` before execution. Respect host permissions.
+Read `.qa-intelligence/QA-CONSTITUTION.md` and `.qa-intelligence/references/REPORT-CONTRACT.md` before execution. Inspect prior `report.json` runs strictly within the authorized project workspace; never overwrite historical run folders.
 
-Review prior report.json records only within authorized workspace; match same requirement and symptoms, not just title. Preserve stable IDs and attempt history; do not overwrite old runs. Record recurring issues.
+## Procedure
+1. **Run predictive review after importing cases:**
+   ```sh
+   python .qa-intelligence/scripts/predictive.py RUN
+   ```
+   This reads earlier sibling runs for the same repository and writes `RUN/regression-review.json` (read-only over history; never alters readiness gates).
+2. **Audit `skippedRuns` and suggestions:** Inspect any skipped historical runs (e.g., damaged evidence or schema errors) and review `suggestions[]` ordered by historical run count. Note: run count reflects historical appearances, *not* necessarily independent recurrences.
+3. **Match by symptom and requirement (not title alone):** Before linking a historical defect, compare original `requirementIds`, failure symptom, root cause, and module. Historical matches are **never** current failures—execute the linked test on the current build to confirm status.
+4. **Preserve institutional memory:** For recurring defects, record in the current issue's `notes`: prior `BUG-*` ID, root cause, escaped assertion, adjacent modules at risk, and the permanent regression `testId` added to prevent recurrence.
+5. **Hand off gaps:** Pass `uncoveredRequirements` and `unmappedRequirements` from `regression-review.json` to `qa-requirement-gap`.
 
-## Predictive review
-Run python .qa-intelligence/scripts/predictive.py RUN after importing cases. Review regression-review.json by run count. Compare the original symptom and requirement before accepting a match. Record root cause, escaped assertion, adjacent modules and a permanent regression case ID in the current issue notes. Review skippedRuns separately. Historical matches never count as current failures.
+## Checklist
+- [ ] `predictive.py RUN` executed after `case_catalog.py` import
+- [ ] `skippedRuns` reviewed and disclosed
+- [ ] Candidate matches verified by symptom + requirement (not title similarity)
+- [ ] Historical failures never counted as current-run `Fail` or `Pass`
+- [ ] Permanent regression `testId` linked for every recurring confirmed defect

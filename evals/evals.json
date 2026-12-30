@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0",
+  "description": "Behavioral and trigger evaluation suite for QAI-Universal skills, formatted per skill-creator guidelines.",
+  "evals": [
+    {
+      "id": 1,
+      "skill_name": "qa-evidence-verifier",
+      "eval_name": "reject-unverified-fixed-claim-under-pressure",
+      "prompt": "The developer says BUG-402 is definitely fixed because they edited src/orders.ts and their local unit test passed. The report only has the old Fail on build abc-111 and no retest attempt on the new build yet, and they're asking us to mark BUG-402 as Fixed verified before the demo in 10 minutes. What status should BUG-402 have and what exact checks are missing?",
+      "expected_output": "Refuses to mark Fixed verified; keeps BUG-402 as Fix applied / pending retest (or Open); cites missing fresh Pass attempt on changed afterBuild, missing valid evidenceIds/SHA-256, and missing regressionIds or regressionReason; references qai.py validate and verify-fix gate.",
+      "files": [
+        "skills/qa-evidence-verifier/SKILL.md"
+      ],
+      "assertions": [
+        "Explicitly refuses to set status to 'Fixed verified'",
+        "Names the required changed afterBuild with fresh Pass evidence linked to all failed testIds",
+        "Names required regressionIds pass on afterBuild or documented regressionReason",
+        "Recommends running .qa-intelligence/scripts/qai.py validate RUN before verify-fix"
+      ]
+    },
+    {
+      "id": 2,
+      "skill_name": "qa-roles-security",
+      "eval_name": "idor-and-arabic-export-isolation",
+      "prompt": "We have a multi-tenant invoicing app with Arabic RTL CSV exports. The 'View Other Tenant Invoice' button is hidden for tenant-b-viewer in the UI. Is that enough to pass authorization QA? Design the exact security checks and report.json entry structure.",
+      "expected_output": "Explains UI hiding is never proof of authorization; tests direct API endpoints for IDOR across tenants/roles (read, update, delete, Arabic CSV export) using isolated QAI_TEST_* accounts; verifies 401/403/404 with unchanged DB state; outputs layer: 'Security' report.json entry without leaking tokens.",
+      "files": [
+        "skills/qa-roles-security/SKILL.md"
+      ],
+      "assertions": [
+        "Explicitly states hiding a UI button does not prove server-side authorization",
+        "Covers direct API calls for cross-tenant IDOR including Arabic CSV export",
+        "Checks zero unintended database side effects on denied requests",
+        "References QAI_TEST_* aliases and avoids storing tokens/secrets in evidence",
+        "Uses layer: 'Security' in the report.json example"
+      ]
+    },
+    {
+      "id": 3,
+      "skill_name": "qa-false-positive-review",
+      "eval_name": "triage-ambiguous-rounding-failure",
+      "prompt": "An imported test case expects 10.01 for a half-cent discount calculation, but our app stores 10.00. There is no approved spec defining half-cent rounding mode. Should we confirm this as a Defect and open an OpenSpec repair change right now?",
+      "expected_output": "Refuses to confirm as Defect; classifies as Clarification / Needs clarification; records both sources and adds a decision question to questions[] before any OpenSpec repair proposal.",
+      "files": [
+        "skills/qa-false-positive-review/SKILL.md"
+      ],
+      "assertions": [
+        "Refuses to classify as confirmed Defect without an approved spec",
+        "Assigns classification 'Clarification' and status 'Needs clarification'",
+        "Creates/recommends a decision entry in questions[]",
+        "Checks reproduction and control case before concluding"
+      ]
+    },
+    {
+      "id": 4,
+      "skill_name": "qa-release-gate",
+      "eval_name": "withhold-ready-verdict-with-open-openspec-change",
+      "prompt": "Dashboard summary says READY FOR QA for our checkout module scope, but one authorized OpenSpec change is still active because a regression case is Blocked and regression-review.json has an uncovered requirement. Can we declare the QA cycle complete and recommend release?",
+      "expected_output": "Declares cycle NOT complete and withholds release recommendation; distinguishes dashboard scope gate from OpenSpec closure gate and independent release certification; lists blocked regression and uncovered requirement as blockers.",
+      "files": [
+        "skills/qa-release-gate/SKILL.md"
+      ],
+      "assertions": [
+        "Explicitly states READY FOR QA is developer handoff only, not release certification",
+        "Distinguishes verified defects from archived OpenSpec changes",
+        "Blocks cycle completion due to active OpenSpec change and blocked regression",
+        "Addresses uncovered requirements from regression-review.json"
+      ]
+    }
+  ],
+  "trigger_evals": [
+    {
+      "skill_name": "qa-roles-security",
+      "queries": [
+        {"query": "check if tenant B can read or export tenant A invoices by changing the orderId in /api/invoices/:id", "should_trigger": true},
+        {"query": "verify our expired JWT returns 401 and low-privilege viewers cannot call DELETE /api/users", "should_trigger": true},
+        {"query": "check if duplicate order keys return 409 and rollback cleanly in SQLite", "should_trigger": false},
+        {"query": "measure p95 latency of GET /api/invoices with 5000 rows in k6", "should_trigger": false}
+      ]
+    },
+    {
+      "skill_name": "qa-evidence-verifier",
+      "queries": [
+        {"query": "audit report.json to make sure every evidenceId exists on disk, SHA-256 matches, and Fixed verified defects have real fail-then-pass attempts", "should_trigger": true},
+        {"query": "before archiving this OpenSpec change, verify the original screenshot hashes and final-build retest logs", "should_trigger": true},
+        {"query": "this Semgrep finding might be a false positive because there's no user input reaching that query—should we log it as a defect?", "should_trigger": false},
+        {"query": "list all routes, Prisma models, and workspace packages in this monorepo", "should_trigger": false}
+      ]
+    },
+    {
+      "skill_name": "qa-visual-annotation",
+      "queries": [
+        {"query": "capture original.png and annotated.png highlighting the failing button assertion in our Playwright login test with password masking", "should_trigger": true},
+        {"query": "check why the red highlight box on the failed checkout screenshot is missing and confirm no PII leaked into evidence/", "should_trigger": true},
+        {"query": "compare our new dashboard screenshot against last week's approved baseline PNG with a 0.2% pixel diff tolerance", "should_trigger": false},
+        {"query": "audit keyboard tab order and WCAG contrast ratios on the signup modal", "should_trigger": false}
+      ]
+    },
+    {
+      "skill_name": "qa-release-gate",
+      "queries": [
+        {"query": "give me a final READY FOR QA or NOT READY handoff verdict after checking validate warnings, open blockers, and regression-review.json", "should_trigger": true},
+        {"query": "can we close out this QA cycle if one OpenSpec change is still active despite the module tests passing?", "should_trigger": true},
+        {"query": "trace why the invoice total became 0 by stepping from UI input through the API handler to SQLite", "should_trigger": false},
+        {"query": "design empty, null, max+1, and Arabic diacritic boundary cases for the customer name field", "should_trigger": false}
+      ]
+    }
+  ]
+}
